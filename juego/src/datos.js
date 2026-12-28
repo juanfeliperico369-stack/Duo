@@ -37,7 +37,7 @@ function nivel(n){const i=(n-1)%10,e=n<=100?piso((n-1)/10):Azar(n*31).e(0,9),sem
   const riv=q=>({hab:lim(h+r.n(-.07,.05)+q,.05,.96),arma:arma(),don:r()<h*.7?r.e(1,6):0,cuerpo:r.e(0,11),luz:3+piso(min(n,120)/40),nom:nombreDe(sem+piso(q*100)+r.e(0,1e6))});
   const o={n,e,i,t,sem,medio:M.m,muda:M.muda&&t!=='calma'&&t!=='cuidar',riv:[],ali:[]};
   if(t==='campal'){const k=min(4,2+piso(n/35));for(let q=0;q<k;q++)o.riv.push(riv(-.08));for(let q=1;q<k;q++)o.ali.push({...riv(-.02),luz:4})}
-  else if(t==='guardian')o.riv.push({jefe:1,luz:10+piso(min(n,150)*.15),pet:2+piso(e/2),pat:e%5,hab:h,arma:0,don:0,cuerpo:0,nom:nombreDe(sem)});
+  else if(t==='guardian')o.riv.push({jefe:1,luz:9+piso(min(n,150)*.09),pet:2+piso(e/2),pat:e%5,hab:h,arma:0,don:0,cuerpo:0,nom:nombreDe(sem)});
   else if(t!=='calma'&&t!=='cuidar')o.riv.push(riv(0));
   o.meta={cosecha:10,faroles:60,cuidar:40+min(n,100)*.3,calma:3+piso(e/3)}[t]||0;return o}
 /* Cartas de los rivales: tres frases que siempre encajan, distintas para cada nivel. */
