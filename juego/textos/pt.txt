@@ -1,0 +1,41 @@
+ni: Duelos de luz na terra, na água, no ar e no espaço.|O caminho|Dois jogadores|Calma|Mais jogos|Oficina|Cartas|Campo de jogo|Estratégia e exploração: a história de onde nasceu este duelo.|Jogo|Lugar|Minutos|Guia para respirar|Anterior|Próximo|Mais além|Na mesma mesa|Um aparelho, dois lados e dois dedos.|Círculo ●: arraste na sua metade, ou use WASD e Espaço. Losango ◆: arraste na outra, ou use as setas e Enter. Dois controles também servem.|Juntos|Os dois cuidam do mesmo mundo.|Rede local|Dois aparelhos no mesmo wifi, sem internet.|Batalha em grupo|Desafio do dia|Um novo por dia, igual para todos.|Feito hoje. Dias seguidos: {0}|Melhor marca: {0}
+di: Apague as luzes do rival.|Recolha dez luzes antes do rival.|O seu grupo contra o grupo do outro lado.|Reúna o cardume dentro do círculo.|Cuide do mundo do centro.|Acenda mais lanternas que o rival.|Procure a brecha entre as pétalas.|Toque e eles seguem você. Não é preciso fazer mais nada.|Eco cheio. Solte para lançar a onda.|Cai a noite. Nada mais cura e cada luz ilumina mais longe.|Um tempo sem rivais nem pontos. Toque na tela e olhe.|Foi só isso. Fique o quanto quiser.|Inspire|Espere|Solte
+fi: Bem jogado|Você adormeceu|Aqui ninguém perde. A luz volta com um pouco de ar.|Com ajuda|Pular nível|Novo|Carta de {0}|Ainda não há cartas. Cada rival escreve depois do primeiro duelo.|Vence o círculo ●|Vence o losango ◆|Revanche|Outro lugar|De novo|O revezamento
+ta: Blaster|Dom|Nave|Cores|Ganha-se ao passar o nível {0}.
+re: Convidar|Entrar|Seu código|O código do outro|Conectar|Esperando o outro aparelho…|Quem convidou decide a revanche.|Compartilhar|O outro aparelho se desconectou.|Este navegador não permite a conexão direta.
+redPasos: Os dois aparelhos devem estar no mesmo wifi, ou um compartilhando a rede com o outro. Não passa por nenhum servidor.|Um convida e envia o seu código. O outro entra, cola esse código e devolve o dele.|Ao colar o segundo código, começa o duelo.
+medio: Terra|Água|Ar|Espaço
+tipos: Duelo|Duelo|Colheita|Grupo|Calma|Duelo|Cuidar|Lanternas|Grupo|Guardião
+mundos: Beira|Maré|Cata-vento|Silêncio|Raiz|Ocaso|Tempestade|Brasa|Geada|Revezamento
+armas: Pulso|Par|Leque|Onda|Pérola|Agulha|Lua|Semente
+armaTxt: Regular e confiável.|Dois fios de uma vez.|Três raios abertos.|Serpenteia ao avançar.|Lenta; aguenta quatro choques.|Muito rápida, a água quase não a freia.|Vai e volta à sua mão.|Abre-se em cinco.
+dones: Nada|Fôlego|Eco|Manto|Vela|Raiz|Ímã
+donTxt: Só você.|Você gasta menos ar.|O eco enche antes.|O primeiro golpe não conta.|Você se move mais rápido.|Você recupera uma luz de vez em quando.|Você atrai as luzes próximas.
+cuerpos: Esfera|Anel|Gota|Folha|Peixe|Barco|Lanterna|Lua|Flor|Cometa|Papel|Duo
+par: Coral e mar|Uva e mel|Selva e rosa|Osso e vermelho|Sol e noite|Menta e pêssego
+ayudaTxt: Arraste para mover a nave. Enquanto você toca, ela atira. Ao soltar, toma ar.|O arco colorido é o seu ar. Os pontos que giram são as suas luzes. O aro dourado é o eco.|Quando dois tiros se chocam soa uma nota e os dois enchem o eco. Com o eco cheio, solte e lance uma onda que passa para você os tiros próximos.|Na terra, as árvores crescem a cada tiro e florescem. Na água, as bolhas curam. No ar, o vento empurra. No espaço, os poços curvam a luz.
+guia: Arraste para se mover. Enquanto toca, você atira.|Solte para tomar ar. Sem ar não há luz.|Se o seu tiro se choca com outro, soa uma nota. É assim que se faz a música.
+relevoTxt: Eco baixa a luz primeiro. Você também. Ninguém anota quem ganhou.|Desde esse dia é você quem cuida da lanterna. Quando alguém chegar de mãos vazias, será a vez de jogar com você.|O caminho continua, e cada nível é diferente.
+m1a: A cada quatro anos Terranova e Erebos se aproximam e trocam de faixa. Nesse dia jogam um duelo de luz para lembrar que cabem os dois.|Este ano a lanterna amanheceu apagada. Leve esta faísca e consiga dez luzes. Não se pedem: jogam-se.
+m1b: Em Beira deixam a primeira luz sobre a areia, sem embrulho.|Começar é isto: perder um pouco de medo cada vez que você devolve o tiro.
+m2a: Maré não tem chão. Aqui tudo o que você lança chega mais devagar e um pouco de lado.|Não mire onde estou. Mire para onde a água vai nos levar.
+m2b: A segunda luz sobe sozinha do fundo, dentro de uma bolha.|Ceder não é se render. A água sempre cede, e veja até onde ela chegou.
+m3a: Em Cata-vento as casas pendem de balões e ninguém diz “amanhã” sem olhar a bandeira.|Se o vento mudar, mude você também. Depois me conte quem ganhou, porque aqui a gente esquece.
+m3b: A terceira luz vem presa a uma fita que nunca aponta para o mesmo lado.|Segure frouxo. O que se aperta no ar se quebra.
+m4a: Em Silêncio só se ouve o que se choca. Os poços dobram cada raio como quem dobra uma carta.|Estamos longe de tudo. Por isso responder importa mais aqui do que em qualquer lugar.
+m4b: A quarta luz demora a chegar. Alguém a enviou antes de conhecer você.|Há luzes que saem sem saber para quem são. Mande-as mesmo assim.
+m5a: Raiz é um bosque que cresce a cada tiro que recebe.|Pode acertar as minhas árvores, não dói. O que você lhes dá elas guardam e um dia devolvem florido.
+m5b: A quinta luz sai de uma flor que você mesmo regou sem perceber.|Assim funciona a boa dívida: ninguém cobra e todos pagam.
+m6a: Em Ocaso são sempre seis da tarde. As pessoas chegam, sentam e falam do seu dia.|Ganhou hoje? Perdeu? Conte tudo, que para isso se fez esta hora.
+m6b: A sexta luz é morna e pesa quase nada.|Terminar algo também é um jeito de cuidar dele.
+m7a: Tempestade não avisa. Quem mora aqui não é valente, é pontual: sai entre um raio e outro.|Eu também tenho medo. Vamos jogar enquanto passa.
+m7b: A sétima luz treme na sua mão. Ainda soa a chuva.|O medo não foi embora. Cansou-se de não lhe darmos atenção.
+m8a: Em Brasa todos chegaram com raiva de alguém. Atiram forte e falam pouco.|Não é com você. Mas obrigado por ficar aí na frente.
+m8b: A oitava luz quase queimou você. Alguém a soprou antes.|A raiva pedia que alguém a ouvisse inteira. Eram cinco minutos, só isso.
+m9a: Geada se move tão devagar que parece dormir. Sob o gelo há janelas acesas.|Em Erebos aprendemos a jogar sem pressa. Quem espera um segundo a mais vê de onde vem a luz.
+m9b: A nona luz não brilha muito. Também não se apaga.|É a mais velha. Iluminou nove mil anos de gente que não viu o sol.
+m10a: Você chega ao ponto onde os dois mundos quase se tocam. Terra, água, ar e espaço se revezam sob os seus pés.|Sou Eco. Há muito tempo joguei este duelo pela primeira vez. Falta uma luz, e é a sua.
+m10b: As dez luzes entram na lanterna. Os dois mundos trocam de faixa, devagar, sem se tocar.|Veja: não era preciso ganhar o lugar. Era preciso revezar para iluminá-lo.
+ca: Hoje a luz deu para a casa toda.|Contei à minha irmã como você desvia e ela não acreditou.|Guardei a nota que soou quando nos chocamos.|Pensei que você ia atirar e você tomou ar. Aprendi isso.|Meu avô diz que você joga como quem já perdeu com gosto.|Aqui amanheceu tarde e ninguém reclamou.|A canção do nosso duelo ficou na minha cabeça.|As crianças do porto já copiam o seu jeito de girar.|Dormi muito bem depois que você ganhou de mim.|Vi você passar e deixei a janela aberta.
+cb: Consertei o blaster com uma colher e ficou melhor.|Plantei algo onde caiu o seu último tiro.|Estou praticando esperar. É o mais difícil.|A água está subindo e estamos nos ajudando a mudar as mesas.|Dei o seu nome a um barco pequeno.|Meu rival de sempre me convidou para jantar.|Mudei de lado e vi o que você via.|Já não jogo para que me olhem.|Encontrei uma carta velha que dizia quase o mesmo que esta.|Há um lugar livre na mesa, caso você passe.
+cc: Não responda se estiver ocupado.|Da próxima vez eu escolho o lugar.|Cuide dessa luz.|Mande lembranças a quem lhe ensinou.|Devo a você uma revanche e uma sopa.|Que o vento sopre ao seu lado.|A gente se vê quando trocarem as faixas.|Descanse antes do próximo.|Se perder, escreva mesmo assim.|Obrigado por não ter pressa.

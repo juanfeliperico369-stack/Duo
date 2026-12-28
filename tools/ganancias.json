@@ -1,0 +1,50 @@
+{
+ "precioDesbloqueo": 5,
+ "comisionMovil": 0.15,
+ "comisionPC": 0.3,
+ "impuestos": 0.12,
+ "devoluciones": 0.1,
+ "descuentoMedio": 0.7,
+ "precioPC": 4.99,
+ "donacionMedia": 4,
+ "caida": 0.88,
+ "caidaPC": 0.8,
+ "piso": 0.12,
+ "mesPC": 7,
+ "costoInicial": 45,
+ "costoPC": 120,
+ "costoMes": 12,
+ "lectura": "Los duelos cortos se comparten más que se pagan. Duo Blaster sirve sobre todo para **traer gente** a Planets At War: es más liviano, se entiende en diez segundos y se juega de a dos.",
+ "escenarios": {
+  "Prudente": {
+   "descargasMes1": 900,
+   "nivelesPorPersona": 6,
+   "anunciosServidos": 0.55,
+   "ecpm": 1.5,
+   "compraDesbloqueo": 0.004,
+   "visitasWebMes1": 800,
+   "donan": 0.001,
+   "ventasPCMes1": 30
+  },
+  "Medio": {
+   "descargasMes1": 8000,
+   "nivelesPorPersona": 10,
+   "anunciosServidos": 0.65,
+   "ecpm": 2.5,
+   "compraDesbloqueo": 0.006,
+   "visitasWebMes1": 5000,
+   "donan": 0.002,
+   "ventasPCMes1": 250
+  },
+  "Bueno": {
+   "descargasMes1": 70000,
+   "nivelesPorPersona": 14,
+   "anunciosServidos": 0.75,
+   "ecpm": 4,
+   "compraDesbloqueo": 0.012,
+   "visitasWebMes1": 30000,
+   "donan": 0.003,
+   "ventasPCMes1": 1800
+  }
+ }
+}
