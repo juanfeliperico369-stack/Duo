@@ -1,0 +1,14 @@
+{
+  "name": "duo-blaster",
+  "version": "1.0.0",
+  "nombre": "Duo Blaster",
+  "private": true,
+  "type": "module",
+  "description": "Duelos de luz en la tierra, el agua, el aire y el espacio. Un solo HTML sin internet.",
+  "scripts": {
+    "construir": "node tools/construir.mjs",
+    "prueba": "node tools/prueba.mjs",
+    "humo": "node tools/humo.mjs",
+    "documentos": "node tools/ganancias.mjs && node tools/compendio.mjs"
+  }
+}
