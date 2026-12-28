@@ -51,7 +51,7 @@ class EscenaLucha extends Escena{
     let s='';if(L.tipo==='cosecha')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   / ${L.meta}`;else if(L.tipo==='faroles')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   ${max(0,Math.ceil(L.meta-L.t))} s`;if(this.txt.textContent!==s)this.txt.textContent=s;this.txt.style.color=M.t;this.aire.style.color=M.t}
 }
 /* Mando n.º i: los dos jugadores de la misma mesa pueden usar uno cada uno */
-function mandoDe(i){const l=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(g=>g&&g.connected);if(l.length===1&&i===1)return null;const g=l[i];if(!g)return null;const q=v=>abs(v)>.2?v:0;return{x:q(g.axes[0]),y:q(g.axes[1]),f:g.buttons[0].pressed||g.buttons[7]&&g.buttons[7].pressed}}
+function mandoDe(i){const l=mandos().filter(g=>g&&g.connected);if(l.length===1&&i===1)return null;const g=l[i];if(!g)return null;const q=v=>abs(v)>.2?v:0;return{x:q(g.axes[0]),y:q(g.axes[1]),f:g.buttons[0].pressed||g.buttons[7]&&g.buttons[7].pressed}}
 /* Cuidar un mundo: el dedo dice el ángulo */
 class EscenaCuida extends Escena{
   constructor(L,M,o){super(M,{L,...o});this.vel=this.dos?1:0;this.par=S.par;this.dice(T('di_cuidar'),4)}
