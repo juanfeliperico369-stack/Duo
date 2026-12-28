@@ -44,9 +44,9 @@
 ## Lo que sigue
 | Paso | Qué | Quién | Se cierra cuando |
 |---|---|---|---|
-| 1 | Unir a `main` y publicar la página | IA | La página abre y se puede jugar y descargar |
+| 1 | Unir a `main` y publicar la página. **Completado el 28‑dic** | IA | La página abre y se puede jugar y descargar |
 | 2 | Jugar en un celular real, y entre dos en el mismo wifi. Mirar el nivel 49 y los guardianes | Autor | Hay una lista corta |
-| 3 | Corregir esa lista y medir en un celular modesto (fases 6 y 8) | IA | Versión 1.1 sin nada que impida jugar |
+| 3 | Corregir esa lista (fases 6 y 8). **En proceso:** la dificultad y la fluidez ya se midieron con un piloto y un celular lento simulado | IA | Versión 1.1 sin nada que impida jugar |
 | 4 | Registro en la DNDA y consulta de marca en la SIC | Autor | Hay radicado |
 | 5 | Treinta personas jugando y Discord | Autor, con los textos de la IA | Se sabe dónde se aburren |
 | 6 | Auditoría de otra IA y arreglo de lo que encuentre (fase 9) | Otra IA e IA | `docs/auditorias/PENDIENTES.md` sin graves |

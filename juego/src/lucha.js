@@ -22,7 +22,7 @@ class Lucha{
     if(n.luz<=0){n.duerme=.01;n.fuego=false;this.suena('duerme',n.x,n.y,n.eq)}}
   paso(D){this.t+=D;const r=this.r,m=this.medio;
     /* Si el duelo se alarga cae la noche: ya nada cura y cada luz alumbra más ancho, hasta que alguien se duerme */
-    if(!this.noche&&this.t>50&&/duelo|campal|guardian/.test(this.tipo)){this.noche=1;this.suena('noche',50,89,2)}const an=this.noche?min(7,(this.t-50)*.11):0;this.an=an;
+    if(!this.noche&&this.t>50&&/duelo|campal|guardian/.test(this.tipo)){this.noche=1;this.suena('noche',50,89,2)}const an=this.noche?min(7,(this.t-50)*.11)+lim((this.t-100)*.25,0,30):0;this.an=an;
     if(this.muda&&this.t>(this.sig||(this.sig=16))){this.sig+=16;this.medio=MEDIOS[(MEDIOS.indexOf(m)+1)%4];this.siembra();this.suena('muda',50,89,0)}
     if(m==='aire'){if(r()<D/5)this.vv=r.n(-26,26);this.viento+=(this.vv-this.viento)*D*.8}else this.viento=0;
     for(const n of this.naves){n.inv=max(0,n.inv-D);n.cd-=D;if(n.duerme){n.duerme+=D;
@@ -47,7 +47,7 @@ class Lucha{
         else if(p.k==='nube'){if(d<p.r&&b.nu!==p){b.nu=p;b.vx+=(b.x-p.x)*2.2;b.vy*=.9}}
         else if(p.k==='arbol'){if(d<p.r+b.r){b.p=0;p.r+=b.k==='semilla'||b.k==='grano'?.9:.5;p.brilla=.3;p.eq=b.eq;this.suena('nota',b.x,b.y,b.eq);if(p.r>9.5){p.r=3;this.suena('flor',p.x,p.y,b.eq);this.cargaEco(b.n,.5);if(!this.noche&&b.n.luz<b.n.max&&!b.n.duerme&&!b.n.jefe)b.n.luz++}}}
         else if(p.k==='burbuja'){if(!(p.no>0)&&d<p.r+b.r){b.p=0;p.no=5;this.suena('burbuja',p.x,p.y,b.eq);const n=b.n;if(!n.duerme&&!n.jefe){if(n.luz<n.max&&!this.noche)n.luz++;else this.cargaEco(n,.3)}}}
-        else if(p.k==='farol'){if(d<p.r+b.r&&p.eq!==b.eq){p.eq=b.eq;p.brilla=.5;b.p--;this.suena('nota',p.x,p.y,b.eq)}}}
+        else if(p.k==='farol'){if(d<p.r+b.r&&p.eq!==b.eq){p.eq=b.eq;this.ult=b.eq;p.brilla=.5;b.p--;this.suena('nota',p.x,p.y,b.eq)}}}
       const vm=hyp(b.vx,b.vy);if(vm>170){b.vx*=170/vm;b.vy*=170/vm}b.x+=b.vx*D;b.y+=b.vy*D;if(b.x<1||b.x>99){b.vx=-b.vx;b.x=lim(b.x,1,99);b.reb=(b.reb||0)+1;if(b.reb>3)b.p=0}if(b.y<-4||b.y>182||b.t>7)b.p=0}
     /* Disparo contra disparo: suena una nota y los dos ganan eco */
     for(let i=0;i<B.length;i++){const a=B[i];if(a.p<=0)continue;for(let j=i+1;j<B.length;j++){const b=B[j];if(b.p<=0||a.eq===b.eq)continue;const s=(a.r+b.r+1)*(this.noche?.6:1);if(abs(a.y-b.y)<s&&abs(a.x-b.x)<s){const q=min(a.p,b.p);a.p-=q;b.p-=q;this.suena('nota',(a.x+b.x)/2,(a.y+b.y)/2,2);this.choques=(this.choques||0)+1;this.cargaEco(a.n,.075);this.cargaEco(b.n,.075);if(a.p<=0)break}}
@@ -56,19 +56,19 @@ class Lucha{
         else if(d<n.rad*.82+a.r+this.an){if(n.inv<=0)a.p=0;this.hiere(n);break}else if(!a.roce&&d<n.rad+a.r+3.5+this.an){a.roce=1;this.cargaEco(n,.05)}}}
     this.balas=B.filter(b=>b.p>0)}
   /* El guardián canta en figuras; siempre queda un hueco para pasar */
-  jefe(n,D){const j=n.jefe,f=1-n.luz/n.max;j.g+=D*(.5+f*.7)*(j.pat%2?-1:1);n.x=50+sin(this.t*.45)*24;n.y=34+sin(this.t*.7)*5;j.t-=D;if(j.t>0||this.fin!=null)return;j.c=(j.c||0)+1;const h=n.ia.hab,s=(a,v)=>{if(this.balas.length<150)this.balas.push({eq:1,x:n.x+sin(a)*13,y:n.y+cos(a)*13,vx:sin(a)*v,vy:cos(a)*v,r:1.9,p:1,k:'canto',t:0,f:0,n})},v=30+h*16+f*6;
-    const b=this.blanco(n),al=b?Math.atan2(b.x-n.x,b.y-n.y):0;[()=>{for(const q of[-1,1])s(sin(j.c*.33)*1.1+q*.24,v);j.t=.34-h*.1},()=>{const hu=this.r.e(1,8);for(let i=0;i<10;i++)if(abs(i-hu)>1)s((i-4.5)*.27,v);j.t=1.9-h*.6},()=>{for(let i=-1;i<2;i++)s(al+i*.26,v*1.1);j.t=1.05-h*.35},()=>{const a=j.c*.52;for(let i=0;i<4;i++)s(a+i*TAU/4,v*.9);j.t=.42-h*.12},()=>{if(j.c%6<4)s(al+(j.c%6-1.5)*.13,v*1.35);j.t=j.c%6<4?.13:.55}][(j.pat+(f>.5?1:0))%5]()}
+  jefe(n,D){const j=n.jefe,f=1-n.luz/n.max;j.g+=D*(.5+f*.7)*(j.pat%2?-1:1);n.x=50+sin(this.t*.45)*24;n.y=34+sin(this.t*.7)*5;j.t-=D;if(j.t>0||this.fin!=null)return;j.c=(j.c||0)+1;const h=n.ia.hab,s=(a,v)=>{if(this.balas.length<150)this.balas.push({eq:1,x:n.x+sin(a)*13,y:n.y+cos(a)*13,vx:sin(a)*v,vy:cos(a)*v,r:1.9,p:1,k:'canto',t:0,f:0,n})},v=27+h*15+f*5;
+    const b=this.blanco(n),al=b?Math.atan2(b.x-n.x,b.y-n.y):0;[()=>{for(const q of[-1,1])s(sin(j.c*.33)*1.1+q*.24,v);j.t=.42-h*.12},()=>{const hu=this.r.e(1,8);for(let i=0;i<10;i++)if(abs(i-hu)>1)s((i-4.5)*.27,v);j.t=2.1-h*.6},()=>{for(let i=-1;i<2;i++)s(al+i*.26,v*1.1);j.t=1.2-h*.35},()=>{const a=j.c*.52;for(let i=0;i<4;i++)s(a+i*TAU/4,v*.9);j.t=.56-h*.14},()=>{if(j.c%6<4)s(al+(j.c%6-1.5)*.13,v*1.35);j.t=j.c%6<4?.15:.8}][(j.pat+(f>.5?1:0))%5]()}
   /* Rival: mira, esquiva, apunta y respira. `hab` va de 0 (tranquilo) a 1 (maestro). */
   piensa(n,D){const a=n.ia,h=a.hab;a.t-=D;if(a.t>0)return;a.t=.42-h*.32;const r=this.r;let des=0,pel=9;
     for(const b of this.balas)if(b.eq!==n.eq){const vy=b.vy||.01,tt=(n.y-b.y)/vy;if(tt<0||tt>.35+h*.95)continue;const px=b.x+b.vx*tt,q=n.x-px;if(abs(q)<n.rad+b.r+2.5&&tt<pel){pel=tt;des=q>=0?1:-1;if(n.x+des*14>94||n.x+des*14<6)des=-des}}
     if(pel<9&&r()<.25+h*.75){n.tx=n.x+des*(9+h*8);if(n.eco>=1&&r()<h){a.sol=.1;n.fuego=false;return}}
-    else{let x=null;if(this.tipo==='cosecha'){let md=50;for(const p of this.mundo)if(p.k==='luz'&&(n.eq?p.y<86:p.y>92)){const d=hyp(p.x-n.x,p.y-n.y);if(d<md){md=d;x=p.x;n.ty=p.y}}}else if(this.tipo==='faroles'){const l=this.mundo.filter(p=>p.k==='farol'&&p.eq!==n.eq);if(l.length)x=l.reduce((a,b)=>abs(b.x-n.x)<abs(a.x-n.x)?b:a).x}
+    else{let x=null;if(this.tipo==='cosecha'){let md=16+h*50;for(const p of this.mundo)if(p.k==='luz'&&(n.eq?p.y<86:p.y>92)){const d=hyp(p.x-n.x,p.y-n.y);if(d<md){md=d;x=p.x;n.ty=p.y}}}else if(this.tipo==='faroles'){const l=this.mundo.filter(p=>p.k==='farol'&&p.eq!==n.eq);if(l.length)x=l.reduce((a,b)=>abs(b.x-n.x)<abs(a.x-n.x)?b:a).x}
       if(x==null){const b=this.blanco(n);x=b?b.x+b.vx*.5*h+r.n(-1,1)*(20-h*17):50;if(r()<.2)n.ty=n.eq?r.n(12,58):r.n(118,166)}n.tx=x}
     /* Compañeros sin amontonarse */
     for(const o of this.naves)if(o!==n&&o.eq===n.eq&&!o.duerme&&abs(o.x-n.x)<12)n.tx+=(n.x>=o.x?1:-1)*10;
-    const b=this.blanco(n),cerca=b?abs(b.x-n.x)<14+(1-h)*16:false;if(n.fuego?n.aire<.14:n.aire<.45+.3*h)n.fuego=false;else n.fuego=(cerca||this.tipo==='faroles')&&r()<.45+h*.5}
+    const b=this.blanco(n),cerca=b?abs(b.x-n.x)<14+(1-h)*16:false;if(n.fuego?n.aire<.14:n.aire<.45+.3*h)n.fuego=false;else n.fuego=this.tipo==='faroles'?r()<.1+h*.8:cerca&&r()<.45+h*.5}
   revisa(){const v=e=>this.naves.some(n=>n.eq===e&&!n.duerme);if(this.tipo==='cosecha'){for(const e of[0,1])if(this.pts[e]>=this.meta)this.fin=e}
-    else if(this.tipo==='faroles'){const f=this.mundo.filter(p=>p.k==='farol');this.pts=[0,1].map(e=>f.filter(p=>p.eq===e).length);if(this.t>=this.meta&&this.pts[0]!==this.pts[1])this.fin=this.pts[0]>this.pts[1]?0:1}
+    else if(this.tipo==='faroles'){const f=this.mundo.filter(p=>p.k==='farol');this.pts=[0,1].map(e=>f.filter(p=>p.eq===e).length);if(this.t>=this.meta&&this.pts[0]!==this.pts[1])this.fin=this.pts[0]>this.pts[1]?0:1;else if(this.t>=this.meta+12)/* Empate largo: gana quien prendió el último */this.fin=this.ult===1?1:0}
     else if(!v(1))this.fin=0;else if(!v(0))this.fin=1;
     if(this.fin!=null)this.suena('fin',50,89,this.fin)}
   /* Foto liviana para la red local */
