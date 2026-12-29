@@ -81,3 +81,6 @@ Pedido: aplicar los recursos de renderizado sin perder la propuesta de arte. Est
 | 8 | Ejecutable de PC (**completado el 29‑dic**) y página de Steam | IA y autor | La página está abierta dos meses antes de salir |
 | 9 | Estabilización total (fase 10) y lanzamiento | Los dos | Sale a la venta |
 | 10 | Expansión «Los otros faroles» | IA | Solo si la gente vuelve a jugar |
+
+## Puente entre las historias (29‑dic)
+Pedido del autor: conectar los universos sin que ninguna historia dependa de otra. Estado: **Completado** aquí; el eco de Duo Blaster ya estaba en la historia (la cuarta luz). Reglas y mapa: `PUENTE.md`.
