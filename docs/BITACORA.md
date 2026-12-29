@@ -1,4 +1,5 @@
 # Duo Blaster · bitácora
+- **29‑dic‑2026 · entrega.** La IA de apoyo para y entrega a la IA central: `ENTREGA-IA-CENTRAL.md`. Sin cambios en el juego.
 - **29‑dic‑2026 · 1.2.0.** Cada duelo deja una canción: se oye, se dibuja, se guarda, se comparte como texto, se baja como audio o imagen y se contesta jugando. Diez canciones del camino, una por mundo. Torneo de una a ocho personas en un solo equipo. Calma para dormir: el sonido y la luz se apagan solos. Prueba, humo y luz en orden.
 - **29‑dic‑2026 · 1.1.1.** Nubes del mundo de aire más livianas, con el mismo aspecto. APK nueva.
 - **29‑dic‑2026 · equipos de verdad.** El programa se abrió y revisó en Windows, Mac (Apple) y Linux. Apareció un error: compilado en Windows, el juego no arrancaba porque los saltos de línea cambiaban la firma del guion; corregido. En una tarjeta de Apple virtual, la 1.1.0 iba entre 51 y 60 cuadros por segundo; la peor era el mundo de aire en 1920 × 1080 con el nivel 3: 37. La 1.1.1 aligeró esas nubes (23 % menos de costo por software). **Falta un celular real.**
