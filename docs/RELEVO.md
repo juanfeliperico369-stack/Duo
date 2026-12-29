@@ -1,5 +1,5 @@
 # Duo Blaster · relevo
-*Al día: 29 de diciembre de 2026 · versión 1.1.1*
+*Al día: 29 de diciembre de 2026 · versión 1.2.0*
 
 ## 0. Prompt para la IA que sigue
 Copia esto:

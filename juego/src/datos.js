@@ -28,6 +28,8 @@ const DONES=[{k:'nada',n:0},{k:'aliento',n:6},{k:'eco',n:12},{k:'manto',n:20},{k
 /* Cuerpos de nave y pares de color. n: nivel que los regala · c: luces si se quiere antes */
 const CUERPOS=[['esfera',0],['anillo',10],['gota',18],['hoja',26],['pez',35],['barco',43],['farol',50],['luna',62],['flor',70],['cometa',80],['papel',90],['dos',100]].map(([k,n])=>({k,n,c:60+n*6}));
 const PARES=[[null,null,0],['#7b6cf6','#ffb347',14],['#3fb27f','#e85d9e',30],['#f4f1e6','#d23b3b',48],['#ffd23f','#3a5bd9',66],['#a8e0d1','#f3a6b4',84]].map(([a,r,n],i)=>({k:i,a,r,n,c:80+n*6}));
+/* Escalas de los mundos */
+const ESC={penta:[0,2,4,7,9],dorica:[0,2,3,5,7,9,10],lidia:[0,2,4,6,7,9,11],menor:[0,2,3,5,7,8,10],mayor:[0,2,4,5,7,9,11],frigia:[0,1,3,5,7,8,10]};
 const dif=n=>lim(.08+n*.0064,.08,.86);
 const SIL=['a','li','mo','ren','ta','su','ka','ne','o','vi','ra','mi','so','el','na','du','ri','ze','ma','ko'];
 const nombreDe=s=>{const r=Azar(s),t=r.d(SIL)+r.d(SIL)+(r()<.45?r.d(SIL):'');return t[0].toUpperCase()+t.slice(1)};
@@ -45,11 +47,11 @@ const cartaDe=n=>{const L=nivel(n),r=Azar(L.sem^77);return{de:L.riv[0]?L.riv[0].
 
 /* ---------- Partida guardada ---------- */
 let S=null;
-const nueva=()=>({v:1,nivel:1,luces:0,arma:0,don:0,cuerpo:0,par:0,arma2:1,tiene:{c:[0],p:[0]},todo:false,vistas:{},guia:0,record:0,diario:'',racha:0,caidas:0,cartas:[],calma:0,selloPaw:0,hechos:{duelo:0,red:0}});
+const nueva=()=>({v:1,nivel:1,luces:0,arma:0,don:0,cuerpo:0,par:0,arma2:1,tiene:{c:[0],p:[0]},todo:false,vistas:{},guia:0,record:0,diario:'',racha:0,caidas:0,cartas:[],calma:0,selloPaw:0,hechos:{duelo:0,red:0},canciones:[],cantos:{}});
 function cargar(){const x=Bodega.lee(LLAVE);if(x&&x.v===1)S=Object.assign(nueva(),x);return!!S}
 const guardar=()=>S&&Bodega.guarda(LLAVE,S);
 function importar(t){const x=descifra(t);if(!x||x.v!==1||!Number.isInteger(x.nivel)||x.nivel<1||!x.tiene||!Array.isArray(x.tiene.c)||!Array.isArray(x.tiene.p))throw Error('no vale');
-  const b=nueva(),o={...b};for(const k in b)if(typeof x[k]===typeof b[k])o[k]=x[k];for(const[k,m]of[['arma',8],['arma2',8],['don',7],['cuerpo',12],['par',6]])o[k]=lim(o[k]|0,0,m-1);o.cartas=(Array.isArray(o.cartas)?o.cartas:[]).filter(Number.isInteger).slice(-400);S=o;guardar()}
+  const b=nueva(),o={...b};for(const k in b)if(typeof x[k]===typeof b[k])o[k]=x[k];for(const[k,m]of[['arma',8],['arma2',8],['don',7],['cuerpo',12],['par',6]])o[k]=lim(o[k]|0,0,m-1);o.cartas=(Array.isArray(o.cartas)?o.cartas:[]).filter(Number.isInteger).slice(-400);o.canciones=(Array.isArray(o.canciones)?o.canciones:[]).filter(q=>q&&typeof q.c==='string'&&leeCan(q.c)).slice(0,60).map(q=>({c:q.c,b:lim(q.b|0,0,100)}));{const k={};for(let i=0;i<10;i++)if(o.cantos[i]>0)k[i]=lim(o.cantos[i]|0,0,100);o.cantos=k}S=o;guardar()}
 const abiertaArma=i=>S.todo||S.nivel>ARMAS[i].n,abiertoDon=i=>S.todo||S.nivel>DONES[i].n;
 /* Premio de un nivel: siempre luces y, en su momento, algo nuevo. */
 function premio(n){const g=12+piso(min(n,150)*.25)+(n%10===0?25:0),nuevo=[];S.luces+=g;if(n===S.nivel){for(const a of ARMAS)if(a.n===n&&n)nuevo.push(T('armas',ARMAS.indexOf(a)));for(const d of DONES)if(d.n===n&&n)nuevo.push(T('dones',DONES.indexOf(d)));
