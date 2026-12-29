@@ -35,14 +35,14 @@
 | APK de Android | Completado: firmada. Sin probar en un teléfono real |
 | Descarga para Windows, macOS y Linux | Completado: la gratis es un ZIP que abre en el navegador; la de pago, un programa propio |
 | iPhone | En proceso: se instala desde Safari. App Store, no completado (pide Mac y cuenta) |
-| Steam, Epic, Microsoft, Amazon y GOG | En proceso: el programa de PC está hecho (`npm run pc`) y abierto en Windows y Linux; en Mac, prueba en cola. Faltan las cuentas y los logros |
+| Steam, Epic, Microsoft, Amazon y GOG | En proceso: el programa de PC está hecho (`npm run pc`) y abierto en Windows, Mac (Apple) y Linux. Faltan las cuentas y los logros |
 | Un anuncio por nivel y desbloqueo de US$ 5 | En proceso: el juego ya los llama; faltan las cuentas del autor |
 | Donación | En proceso: falta el enlace |
 | Compartir la skill con los otros repositorios | Completado en `motorcity` y `Todo` |
 | Expansiones grandes | No completado: hay propuestas |
 
 ## La luz (pedido del 29‑dic)
-Pedido: aplicar los recursos de renderizado sin perder la propuesta de arte. Estado: **Completado** en el código. **En proceso:** medir la fluidez en un celular real. En Windows y Linux se midió sin tarjeta gráfica. **Falta una tarjeta y un celular reales.**
+Pedido: aplicar los recursos de renderizado sin perder la propuesta de arte. Estado: **Completado** en el código. **En proceso:** medir la fluidez en un celular real. En una tarjeta de Apple virtual solo hay una medida con el método viejo, que lee la imagen y por eso exagera: 20 a 30 ms por cuadro en tamaño de celular y 33 a 49 ms en 1920 × 1080. Falta repetirla con el método nuevo. **Falta un celular real.**
 
 | Recurso | Cómo quedó aquí |
 |---|---|
