@@ -37,6 +37,8 @@ Orilla, Marea, Veleta, Silencio, Raíz, Ocaso, Tormenta, Brasa, Escarcha y Relev
 | Faroles | Enciendes más que el rival |
 | Guardián | Encuentras el hueco entre los pétalos |
 
+**Canciones.** Lo que suena en un duelo queda como una canción. Contestarla es alcanzar cada luz para que suene en su sitio; el mejor porcentaje da luces. **Torneo.** Un cuadro de cuatro u ocho puestos para una a ocho personas que se turnan el equipo.
+
 Después del cien siguen niveles nuevos, siempre con la misma semilla para el mismo número.
 
 ## Los modos

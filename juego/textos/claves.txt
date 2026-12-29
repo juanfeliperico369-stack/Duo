@@ -3,3 +3,5 @@ di: di_duelo|di_cosecha|di_campal|di_calma|di_cuidar|di_faroles|di_guardian|di_l
 fi: ganaste|perdiste|perdisteTxt|conAyuda|saltar|nuevo|cartaDe|sinCartas|ganaC|ganaR|revancha|otroLugar|otraVez|relevoT
 ta: arma|don|cuerpoT|colorT|seGana
 re: invitar|entrar|tuCodigo|suCodigo|conectar|esperando|esperaRev|compartir|seFue|sinRed
+can: cancion|canciones|cancionesTxt|misCan|sinCanciones|delCamino|codigoCan|pegaCan|guardarCan|oirCan|nombreCan|voz|voz_0|voz_1|voz_2|compas|audio|dibujo|contestar|notas|canFin|canDe|di_canto
+to: torneo|torneoTxt|personas|puestos|jugador|siguienteDuelo|contra|campeon|pasaRonda|dormir|dormirFin

@@ -19,6 +19,8 @@ JavaScript plano que `tools/construir.mjs` une en un solo HTML, en el orden de `
 | Aire, eco, choques, medios, rivales y noche | `juego/src/lucha.js` |
 | Cómo se ve | `juego/src/cielo.js` |
 | Mensajes y marcador durante el juego | `juego/src/escenas.js` |
+| Canciones: grabar, código, audio, dibujo y contestar | `juego/src/cancion.js` |
+| Torneo | `juego/src/torneo.js` |
 | La conexión | `juego/src/red.js` |
 
 ## Equilibrio

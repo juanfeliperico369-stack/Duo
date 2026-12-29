@@ -1,6 +1,5 @@
 /* Escenas: unen las reglas con los dedos, el teclado, el mando, el dibujo y el sonido. */
 /* Los choques cantan: cada lugar del cielo es una nota de la escala del mundo */
-const ESC={penta:[0,2,4,7,9],dorica:[0,2,3,5,7,9,10],lidia:[0,2,4,6,7,9,11],menor:[0,2,3,5,7,8,10],mayor:[0,2,4,5,7,9,11],frigia:[0,1,3,5,7,8,10]};
 const notaDe=(mu,x)=>{const e=ESC[mu[0]],i=piso(lim(x,0,99)/100*e.length*2);return mu[1]*2**(1+piso(i/e.length)+e[i%e.length]/12)};
 /* Ambiente continuo de cada medio, hecho con ruido filtrado */
 const Ambiente={l:null,poner(m){Ambiente.m=m;if(!Son.ctx||!Son.ruidoB)return;const c=Son.ctx;if(Ambiente.l){const{g,s,o}=Ambiente.l;g.gain.setTargetAtTime(0,c.currentTime,.8);s.stop(c.currentTime+4);o.stop(c.currentTime+4);Ambiente.l=null}if(!m)return;
@@ -17,7 +16,7 @@ class Escena{
   dice(t,s=2.6){this.aire.textContent=t;this.aire.classList.add('ver');clearTimeout(this._d);this._d=setTimeout(()=>this.aire.classList.remove('ver'),s*1000)}
   async pausar(callado){if(this.pausa||this.acabo)return;this.pausa=true;this.ded.clear();if(!callado)Son.toque();if(this.enRed)this.red.manda({p:1});const r=await dialogo(T('pausa'),this.ayuda||'',[[T('seguir'),1],[T('ajustes'),2],...(this.enRed?[]:[[T('reintentar'),3]]),[T('salir'),0]]);
     if(r===2){await abrirAjustes();this.pausa=false;return this.pausar(true)}if(r===0)return this.sale();if(r===3)return this.otra();this.pausa=false;this.c.focus({preventScroll:true});if(this.enRed)this.red.manda({p:0})}
-  suena(ev){const L=this.L,M=this.M,cg=e=>e>1?C.o:colDe(e,this.par);for(const[k,x,y,e]of ev){
+  suena(ev){const L=this.L,M=this.M;if(this.can)for(const[k,x]of ev)anotaCan(this.can,k,x,this.t);const cg=e=>e>1?C.o:colDe(e,this.par);for(const[k,x,y,e]of ev){
       if(k==='tiro')Son.nota([523,587,494,440,262,880,370,330][y]*(e?.75:1),.12,{tipo:'sine',v:.05,baja:[330,392,330,392,130,1400,260,220][y]});
       else if(k==='nota'||k==='abre'||k==='coge'){Son.nota(notaDe(M.mu,x),.5,{v:k==='coge'?.13:.1,eco:.6});this.ch.pon(x,y,cg(e),k==='coge'?9:5)}
       else if(k==='golpe'){Son.nota(150,.3,{tipo:'sine',v:.26,baja:62});this.ch.aro(x,y,cg(e),16);this.ch.pon(x,y,cg(e),9,26);if(!e)vibra(35)}
@@ -30,7 +29,7 @@ class Escena{
 }
 /* Lucha en pantalla. modo: camino, mesa (dos en el mismo equipo), red. */
 class EscenaLucha extends Escena{
-  constructor(L,M,o){super(M,{L,...o});this.vel=this.mesa||this.enRed?1:0;this.par=S.par;if(L.tipo!=='duelo')this.dice(T('di_'+L.tipo),4)}
+  constructor(L,M,o){super(M,{L,...o});if(L.tipo!=='canto')this.can=nuevaCan(max(0,MUNDOS.indexOf(M)));this.vel=this.mesa||this.enRed?1:0;this.par=S.par;if(L.tipo!=='duelo')this.dice(T('di_'+L.tipo),4)}
   get medioM(){return this.L.medio===this.M.m?this.M:MUNDOS.find(q=>q.m===this.L.medio)}
   dueno(p){return this.mesa?(p[1]>89?0:1):this.yo||0}
   toca(e,f){if(e.pointerType==='mouse'&&f===0&&!this.ded.has(e.pointerId))return;const p=this.pos(e);if(f>0){const q=this.dueno(p),n=this.nav(q);if([...this.ded.values()].some(d=>d.q===q))return;this.ded.set(e.pointerId,{q,p,x:n.x,y:n.y,X:n.x,Y:n.y})}else{const d=this.ded.get(e.pointerId);if(!d)return;if(f<0){this.ded.delete(e.pointerId);return}
@@ -44,20 +43,20 @@ class EscenaLucha extends Escena{
   paso(D){this.t+=D;const L=this.L;if(this.invitado){const m=this.manda(1);if(m&&(this._e=(this._e||0)+1)%2===0)this.red.manda({i:[Math.round(m.x*10)/10,Math.round(m.y*10)/10,m.f?1:0]})}
     else{for(const q of this.mesa?[0,1]:[0]){const m=this.manda(q),n=this.nav(q);if(m&&n&&!n.duerme){n.tx=m.x;n.ty=m.y;n.fuego=m.f}}if(this.enRed&&this.red.i){const n=this.nav(1),i=this.red.i;n.tx=i[0];n.ty=i[1];n.fuego=!!i[2]}
       if(!(this.enRed&&this.red.quieto))L.paso(D);if(this.enRed&&(this._e=(this._e||0)+1)%2===0)this.red.manda({s:L.foto()})}
-    this.suena(L.ev);Musica.o&&(Musica.o.tension=L.balas.length>26?.28:0);if(L.fin!=null&&!this.acabo){this.acabo=true;setTimeout(()=>{if(Reloj.escena===this)this.alFin(L.fin,L)},this.enRed?1500:1300)}}
+    this.suena(L.ev);Musica.o&&(Musica.o.tension=L.balas.length>26?.28:0);if(L.fin!=null&&!this.acabo){this.acabo=true;if(this.can)UltimaCan=cierraCan(this.can);setTimeout(()=>{if(Reloj.escena===this)this.alFin(L.fin,L)},this.enRed?1500:1300)}}
   pinta(t){const[x,w,h2]=lienzo(this.c,1.75),L=this.L,M=this.medioM,V=this.V=Vista(w,h2,this.yo===1),dt=min(.05,max(0,t-(this._t||t)));this._t=t;Ambiente.asegura(L.medio);document.body.classList.toggle('claro',M.t<'#8');x.fillStyle=M.a;x.fillRect(0,0,w,h2);x.save();V.pon(x);pintaCielo(x,M,L.medio,t,L.viento);
     for(const p of L.mundo)pintaPieza(x,p,M,this.par,t);for(const b of L.balas)pintaBala(x,b,M,this.par,L.an);const mio=this.mesa?-1:this.yo||0;let pri=true;for(const n of L.naves){pintaNave(x,n,M,this.par,t,L.tipo==='campal'&&n.eq===mio&&pri);if(n.eq===mio)pri=false}this.ch.pinta(x,this.pausa?0:dt);
     if(L.medio==='aire'&&abs(L.viento)>3){x.strokeStyle=M.t;x.globalAlpha=.3;x.lineWidth=.5;for(let i=0;i<5;i++){const Y=20+i*34,X=((t*L.viento*1.3+i*37)%130+130)%130-15;x.beginPath();x.moveTo(X,Y);x.lineTo(X+L.viento*.5,Y);x.stroke()}x.globalAlpha=1}x.restore();Relieve.pasa(this,x,w,h2,M,L.medio,t);
-    let s='';if(L.tipo==='cosecha')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   / ${L.meta}`;else if(L.tipo==='faroles')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   ${max(0,Math.ceil(L.meta-L.t))} s`;if(this.txt.textContent!==s)this.txt.textContent=s;this.txt.style.color=M.t;this.aire.style.color=M.t}
+    let s='';if(L.tipo==='cosecha')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   / ${L.meta}`;else if(L.tipo==='faroles')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   ${max(0,Math.ceil(L.meta-L.t))} s`;else if(L.tipo==='canto')s=`${L.hechas} / ${L.total}`;if(this.txt.textContent!==s)this.txt.textContent=s;this.txt.style.color=M.t;this.aire.style.color=M.t}
 }
 /* Mando n.º i: los dos jugadores de la misma mesa pueden usar uno cada uno */
 function mandoDe(i){const l=mandos().filter(g=>g&&g.connected);if(l.length===1&&i===1)return null;const g=l[i];if(!g)return null;const q=v=>abs(v)>.2?v:0;return{x:q(g.axes[0]),y:q(g.axes[1]),f:g.buttons[0].pressed||g.buttons[7]&&g.buttons[7].pressed}}
 /* Cuidar un mundo: el dedo dice el ángulo */
 class EscenaCuida extends Escena{
-  constructor(L,M,o){super(M,{L,...o});this.vel=this.dos?1:0;this.par=S.par;this.dice(T('di_cuidar'),4)}
+  constructor(L,M,o){super(M,{L,...o});this.can=nuevaCan(max(0,MUNDOS.indexOf(M)));this.vel=this.dos?1:0;this.par=S.par;this.dice(T('di_cuidar'),4)}
   toca(e,f){if(e.pointerType==='mouse'&&f===0&&!this.ded.has(e.pointerId))return;if(f<0){this.ded.delete(e.pointerId);return}const p=this.pos(e);let d=this.ded.get(e.pointerId);if(!d){if(f<1)return;let q=0;if(this.dos){const a=Math.atan2(p[1]-89,p[0]-50),[n,m]=this.L.naves;q=abs(difAng(n.a,a))<=abs(difAng(m.a,a))?0:1;if([...this.ded.values()].some(d=>d.q===q))q=1-q}else if(this.ded.size)return;if([...this.ded.values()].some(d=>d.q===q))return;d={q};this.ded.set(e.pointerId,d)}d.a=Math.atan2(p[1]-89,p[0]-50)}
   paso(D){this.t+=D;const L=this.L;for(const n of this.dos?L.naves:[L.naves[0]]){let d=null;for(const x of this.ded.values())if(x.q===n.i)d=x;if(d){n.ta=n.a+difAng(n.a,d.a);n.fuego=true;continue}const K=Control.tec,g=Control.leer(),a=this.dos?mandoDe(n.i):null;let x=n.i?(K.ArrowRight?1:0)-(K.ArrowLeft?1:0):this.dos?(K[A.teclas.der]?1:0)-(K[A.teclas.izq]?1:0):g.mx;if(a&&a.x)x=a.x;n.ta=n.a+x*.55;n.fuego=n.i?!!(K.Enter||K.ShiftRight||a&&a.f):!!(Control.esta('fuego')||a&&a.f||!this.dos&&Control._pb.si&&this.t>.4)}
-    L.paso(D);this.suena(L.ev);if(L.fin!=null&&!this.acabo){this.acabo=true;setTimeout(()=>{if(Reloj.escena===this)this.alFin(L.fin,L)},1000)}}
+    L.paso(D);this.suena(L.ev);if(L.fin!=null&&!this.acabo){this.acabo=true;if(this.can)UltimaCan=cierraCan(this.can);setTimeout(()=>{if(Reloj.escena===this)this.alFin(L.fin,L)},1000)}}
   pinta(t){const[x,w,h2]=lienzo(this.c,1.75),L=this.L,M=this.M,V=this.V=Vista(w,h2,false),dt=min(.05,max(0,t-(this._t||t)));this._t=t;Ambiente.asegura(M.m);document.body.classList.toggle('claro',M.t<'#8');x.save();V.pon(x);pintaCielo(x,M,M.m,t);x.save();x.translate(50,89);x.strokeStyle=M.t;x.globalAlpha=.4;aro(x,0,0,20,.35);aro(x,0,0,25,.35);x.globalAlpha=1;
     x.fillStyle=M.t;disco(x,0,0,10);x.fillStyle=M.a;disco(x,0,0,9);for(let i=0;i<5;i++){const a=-PI/2+i*TAU/5;x.fillStyle=i<L.luz?C.o:M.f;disco(x,cos(a)*5.4,sin(a)*5.4,1.7)}x.fillStyle=M.f;disco(x,0,0,2.4);x.restore();
     for(const c of L.com){x.fillStyle=M.t;x.globalAlpha=.25;x.beginPath();const a=c.a;x.moveTo(c.x+cos(a+1.5)*c.r,c.y+sin(a+1.5)*c.r);x.lineTo(c.x+cos(a)*c.r*5,c.y+sin(a)*c.r*5);x.lineTo(c.x+cos(a-1.5)*c.r,c.y+sin(a-1.5)*c.r);x.fill();x.globalAlpha=1;disco(x,c.x,c.y,c.r);x.fillStyle=M.a;disco(x,c.x,c.y,c.r*.62);x.fillStyle=M.t;for(let i=0;i<min(4,Math.ceil(c.v));i++)disco(x,c.x+(i-(min(4,Math.ceil(c.v))-1)/2)*1.1,c.y,.42)}
