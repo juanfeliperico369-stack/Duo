@@ -1,5 +1,5 @@
 # Duo Blaster · relevo
-*Al día: 29 de diciembre de 2026 · versión 1.2.0*
+*Al día: 29 de diciembre de 2026 · versión 1.2.1*
 
 > **Empieza por `docs/ENTREGA-IA-CENTRAL.md`:** la IA de apoyo cerró el 29 de diciembre. Ahí está lo hecho, lo comprobado y lo que falta.
 
