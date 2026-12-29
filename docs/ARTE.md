@@ -20,6 +20,9 @@ Jura, liviana. En japonés, chino e hindi se usa la letra del equipo.
 ## Movimiento
 Lento y continuo. Nada parpadea. Con «movimiento reducido» se quitan el temblor y las partículas.
 
+## La luz
+La luz sirve al papel, no lo reemplaza: las piezas conservan su forma y su color, y el fondo es el que gana profundidad. Todo se calcula con código, sin imágenes. Si algo impide leer un rival, un disparo o un aviso, se baja la luz. La tabla de recursos está en `PLAN-VIVO.md`.
+
 ## Sonido
 - **Ambiente** por medio: arena, agua, viento o silencio con fondo grave.
 - **Notas:** cada mundo tiene una escala; el lugar del choque decide la nota. Por eso siempre suena afinado.
