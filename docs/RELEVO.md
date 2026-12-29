@@ -1,5 +1,5 @@
 # Duo Blaster · relevo
-*Al día: 29 de diciembre de 2026 · versión 1.1.0*
+*Al día: 29 de diciembre de 2026 · versión 1.1.1*
 
 ## 0. Prompt para la IA que sigue
 Copia esto:
@@ -26,7 +26,7 @@ Copia esto:
 - `npm run prueba`: todo en orden. Juega los cien niveles con un piloto de habilidad 0,6. Victorias: duelo 23 de 30, cosecha 6 de 10, campal 11 de 20, cuidar 10 de 10, faroles 5 de 10 y guardián 3 de 10. En el nivel 49 el piloto no terminó en 150 segundos.
 - `npm run humo`: sin errores. Dos páginas se conectaron por red local y la invitada movió y disparó.
 - `npm run luz`: veintidós escenas de los diez mundos, sin fallas, y el juego se recupera si el equipo suelta la tarjeta gráfica. Se corre por software.
-- `npm run luz-tiempo`: En una tarjeta de Apple virtual solo hay una medida con el método viejo, que lee la imagen y por eso exagera: 20 a 30 ms por cuadro en tamaño de celular y 33 a 49 ms en 1920 × 1080. Falta repetirla con el método nuevo. **Falta un celular real.**
+- `npm run luz-tiempo`: En una tarjeta de Apple virtual, la 1.1.0 iba entre 51 y 60 cuadros por segundo; la peor era el mundo de aire en 1920 × 1080 con el nivel 3: 37. La 1.1.1 aligeró esas nubes (23 % menos de costo por software). **Falta un celular real.**
 - **No comprobado:** dos teléfonos reales en el mismo wifi (algunos routers aíslan los equipos), mandos reales e iPhone.
 
 ## 3. Comandos

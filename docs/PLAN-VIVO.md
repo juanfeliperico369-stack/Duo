@@ -42,7 +42,7 @@
 | Expansiones grandes | No completado: hay propuestas |
 
 ## La luz (pedido del 29‑dic)
-Pedido: aplicar los recursos de renderizado sin perder la propuesta de arte. Estado: **Completado** en el código. **En proceso:** medir la fluidez en un celular real. En una tarjeta de Apple virtual solo hay una medida con el método viejo, que lee la imagen y por eso exagera: 20 a 30 ms por cuadro en tamaño de celular y 33 a 49 ms en 1920 × 1080. Falta repetirla con el método nuevo. **Falta un celular real.**
+Pedido: aplicar los recursos de renderizado sin perder la propuesta de arte. Estado: **Completado** en el código. **En proceso:** medir la fluidez en un celular real. En una tarjeta de Apple virtual, la 1.1.0 iba entre 51 y 60 cuadros por segundo; la peor era el mundo de aire en 1920 × 1080 con el nivel 3: 37. La 1.1.1 aligeró esas nubes (23 % menos de costo por software). **Falta un celular real.**
 
 | Recurso | Cómo quedó aquí |
 |---|---|

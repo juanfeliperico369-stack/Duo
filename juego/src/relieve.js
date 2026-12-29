@@ -20,7 +20,7 @@ void main(){vec2 p=mundo(uv),e=uPx*1.6;float h=al(uv);vec2 u=uv;
  /* Ambiente de cada medio, solo donde no hay piezas */
  vec3 f=li(uFg),t=li(uTi);float osc=1.-smoothstep(.1,.45,dot(uA,vec3(.333)));
  if(uMe==1.){s+=(mix(f,vec3(.7,.95,1.),.5))*caus(p*.075)*.34*fo*uLz*mix(.5,1.,osc);s*=mix(1.,.82+.36*fbm(p*.035+uTm*.03),fo);}
- else if(uMe==2.){float T=1.;vec3 v=vec3(0);for(int i=0;i<7;i++){float z=float(i)/7.;vec3 w=vec3(p*.022*(1.+z*.35)+vec2(uTm*.025*(1.+z),0),z*1.4+uTm*.02);float n=smoothstep(.46,.78,fbm3(w));float l=smoothstep(.46,.78,fbm3(w+vec3(uL.xy*vec2(1,-1)*.16,.1)));v+=T*n*mix(f,vec3(1),.35)*(.22+.95*exp(-l*2.4))*uLz*.36;T*=1.-n*.36;}s=mix(s,s*T+v,fo*.85);}
+ else if(uMe==2.){float T=1.;vec3 v=vec3(0);if(fo>.01)for(int i=0;i<5;i++){float z=float(i)/5.;vec3 w=vec3(p*.022*(1.+z*.35)+vec2(uTm*.025*(1.+z),0),z*1.4+uTm*.02);float n=smoothstep(.46,.78,fbm3(w));if(n<.004)continue;float l=smoothstep(.46,.78,fbm3(w+vec3(uL.xy*vec2(1,-1)*.16,.1)));v+=T*n*mix(f,vec3(1),.35)*(.22+.95*exp(-l*2.4))*uLz*.47;T*=1.-n*.47;if(T<.05)break;}s=mix(s,s*T+v,fo*.85);}
  else if(uMe==3.){float n=fbm(p*.03+fbm(p*.05+uTm*.012)*1.6),z=smoothstep(.45,.85,n);s+=(mix(f,li(vec3(.95,.45,.4)),.25)*z*1.1+li(vec3(.35,.7,.8))*smoothstep(.55,.9,fbm(p.yx*.036+9.))*.14)*fo;vec2 ce=floor(p*.9);float b=h2(ce);if(b>.985)s+=smoothstep(.3,0.,length(fract(p*.9)-.5))*(.4+2.*fract(b*771.))*(.6+.4*sin(uTm*2.+b*900.))*fo;}
  else{float b=vn(vec2(p.x*2.6+sin(p.y*.3+uTm*.6)*.5,p.y*.7));s*=1.+(b-.5)*.22*fo;s+=t*0.;}
  /* Luz volumétrica: haces que cruzan el campo desde el sol */
