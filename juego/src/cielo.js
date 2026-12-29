@@ -1,7 +1,7 @@
 /* Dibujo: formas planas, pocas líneas y la información pegada a la nave. Todo en unidades del mundo (100 × 178). */
 const colDe=(eq,par)=>{const p=PARES[par||0];return[p.a||C.a,p.r||C.r][eq]};
 /* Vista: vertical (yo abajo) u horizontal (yo a la izquierda). `inv` da la vuelta para quien se conecta. */
-function Vista(w,h2,inv){const ho=w>h2*1.05,s=ho?min(h2/ANCHO,w/LARGO):min(w/ANCHO,h2/LARGO),ox=ho?(w-LARGO*s)/2:(w-ANCHO*s)/2,oy=ho?(h2-ANCHO*s)/2:(h2-LARGO*s)/2,V={s,ho,inv,
+function Vista(w,h2,inv){const ho=w>h2*1.05,s=ho?min(h2/ANCHO,w/LARGO):min(w/ANCHO,h2/LARGO),ox=ho?(w-LARGO*s)/2:(w-ANCHO*s)/2,oy=ho?(h2-ANCHO*s)/2:(h2-LARGO*s)/2,V={s,ho,inv,ox,oy,
     P(x,y){if(inv)x=100-x,y=178-y;return ho?[ox+(178-y)*s,oy+x*s]:[ox+x*s,oy+y*s]},
     D(px,py){let x,y;if(ho){x=(py-oy)/s;y=178-(px-ox)/s}else{x=(px-ox)/s;y=(py-oy)/s}return inv?[100-x,178-y]:[x,y]},
     pon(x){if(ho)x.transform(0,s,-s,0,ox+178*s,oy);else x.transform(s,0,0,s,ox,oy);if(inv)x.transform(-1,0,0,-1,100,178)}};return V}

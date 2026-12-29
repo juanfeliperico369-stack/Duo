@@ -1,5 +1,5 @@
 # Duo Blaster · relevo
-*Al día: 28 de diciembre de 2026 · versión 1.0.1*
+*Al día: 29 de diciembre de 2026 · versión 1.1.0*
 
 ## 0. Prompt para la IA que sigue
 Copia esto:
@@ -24,6 +24,7 @@ Copia esto:
 ## 2. Lo comprobado
 - `npm run prueba`: todo en orden. Juega los cien niveles con un piloto de habilidad 0,6. Victorias: duelo 23 de 30, cosecha 6 de 10, campal 11 de 20, cuidar 10 de 10, faroles 5 de 10 y guardián 3 de 10. En el nivel 49 el piloto no terminó en 150 segundos.
 - `npm run humo`: sin errores. Dos páginas se conectaron por red local y la invitada movió y disparó.
+- `npm run luz`: veintidós escenas de los diez mundos, sin fallas, y el juego se recupera si el equipo suelta la tarjeta gráfica. Se corre por software: **la fluidez de la luz en una tarjeta de verdad no se ha medido**.
 - **No comprobado:** dos teléfonos reales en el mismo wifi (algunos routers aíslan los equipos), mandos reales e iPhone.
 
 ## 3. Comandos
@@ -32,6 +33,7 @@ Copia esto:
 | `npm run construir` | Arma `dist/` | 1 s |
 | `npm run prueba` | Textos, guardado, equilibrio y niveles | 30 s |
 | `npm run humo` | Abre el juego en Chromium y recorre las pantallas | Menos de 1 min |
+| `npm run luz` | Dibuja escenas reales con el motor de luz y revisa que no falle | Menos de 1 min |
 | `npm run documentos` | Ganancias y todo el proyecto en `dist/todo-el-proyecto.html` | 1 s |
 | `node tools/iconos.mjs` | Iconos y láminas de la página | 20 s |
 
@@ -42,6 +44,8 @@ Copia esto:
 | `juego/src/datos.js` | Mundos, blasters, dones, niveles, cartas y guardado |
 | `juego/src/lucha.js` | Las reglas del duelo, sin dibujo |
 | `juego/src/cielo.js` | Todo el dibujo |
+| `juego/comun/luz.js` | Motor de luz. Igual en los dos juegos |
+| `juego/src/relieve.js` | Ilumina el dibujo del campo como papel recortado |
 | `juego/src/escenas.js` | Duelo, cuidar y calma |
 | `juego/src/red.js` | Red local sin servidor |
 | `juego/src/pantallas.js` | Menús, camino, mesa, taller y cartas |
@@ -50,6 +54,7 @@ Copia esto:
 | `android/` | La app |
 
 ## 5. Cuidados
+- El dibujo clásico no se borra: es el respaldo cuando no hay WebGL2, cuando la tarjeta falla o cuando la persona elige calidad baja. Lo que informa se dibuja en los dos.
 - La partida vive en `duoblaster.v1`. No cambies la llave ni borres campos: se agregan con valor por defecto.
 - Una línea de texto nueva va en `claves.txt` y en las nueve lenguas; la prueba falla si falta una.
 - La política de contenido bloquea toda conexión. Es a propósito.

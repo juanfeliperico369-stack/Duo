@@ -1,6 +1,6 @@
 {
   "name": "duo-blaster",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "nombre": "Duo Blaster",
   "private": true,
   "type": "module",
@@ -11,6 +11,7 @@
     "humo": "node tools/humo.mjs",
     "dificultad": "node tools/dificultad.mjs",
     "fluidez": "node tools/fluidez.mjs",
+    "luz": "node tools/luz.mjs",
     "documentos": "node tools/ganancias.mjs && node tools/compendio.mjs"
   }
 }

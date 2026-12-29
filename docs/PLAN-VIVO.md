@@ -41,6 +41,30 @@
 | Compartir la skill con los otros repositorios | Completado en `motorcity` y `Todo` |
 | Expansiones grandes | No completado: hay propuestas |
 
+## La luz (pedido del 29‑dic)
+Pedido: aplicar los recursos de renderizado sin perder la propuesta de arte. Estado: **Completado** en el código. **En proceso:** medir la fluidez en celulares y computadores reales.
+
+| Recurso | Cómo quedó aquí |
+|---|---|
+| Ruido procedural | Relieve, agua, nubes y grano |
+| Mapa de normales, de rugosidad y texturas PBR | Papel en las piezas y un material por medio |
+| Oclusión ambiental | Alrededor de cada pieza |
+| Cielo y paisaje HDRI panorámico de alto contraste | No aplica: el campo se ve desde arriba |
+| Sombras direccionales suaves | Completado |
+| Reflejo planar | No aplica: no hay espejo a la vista |
+| Dispersión subsuperficial | Aproximada en los bordes de las piezas |
+| Partículas | Las chispas brillan |
+| Luz y niebla volumétrica | Haces de luz; la niebla no, porque taparía disparos |
+| Ciclo de día y noche | La luz da la vuelta al campo |
+| Desenfoque de movimiento | No: haría difícil leer los disparos |
+| Etalonaje y mapeo de tonos ACES | Uno por mundo |
+| Geometría procedural | No aplica: formas planas |
+| Dispersión atmosférica | No aplica |
+| Nubes volumétricas | Mundos de aire |
+| Cáustica | Mundos de agua |
+| Luz de borde fría | Completado |
+| Resplandor emisivo | Completado |
+
 ## Lo que sigue
 | Paso | Qué | Quién | Se cierra cuando |
 |---|---|---|---|
