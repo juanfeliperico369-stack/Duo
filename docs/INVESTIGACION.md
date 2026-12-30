@@ -23,7 +23,7 @@ Las dos últimas las pidió el autor el 30‑dic. **No se pudieron ver videos** 
 No se usó código, arte, sonido ni niveles de ninguno.
 
 ## La red sin servidor
-WebRTC conecta dos equipos directo. Normalmente un servidor los presenta; aquí las personas copian un código de unas 170 letras. Ventaja: no cuesta nada, nadie lo puede apagar y funciona sin internet. Límites: algunos wifi públicos aíslan los equipos, y copiar el código toma cerca de un minuto. Un QR lo mejoraría.
+WebRTC conecta dos equipos directo. Normalmente un servidor los presenta; aquí las personas copian un código de unas 170 letras. Ventaja: no cuesta nada, nadie lo puede apagar y funciona sin internet. Límites: algunos wifi públicos aíslan los equipos, y copiar el código toma cerca de un minuto. Desde la 1.4.0 el código también sale como QR.
 
 ## Lo real detrás de la historia
 Jano y Epimeteo, dos lunas de Saturno, comparten órbita y se intercambian el carril cada cuatro años, más o menos. El modo Cuidar usa esa idea.
