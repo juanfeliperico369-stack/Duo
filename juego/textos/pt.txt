@@ -5,7 +5,7 @@ ta: Blaster|Dom|Nave|Cores|Ganha-se ao passar o nível {0}.
 re: Convidar|Entrar|Seu código|O código do outro|Conectar|Esperando o outro aparelho…|Quem convidou decide a revanche.|Compartilhar|O outro aparelho se desconectou.|Este navegador não permite a conexão direta.
 redPasos: Os dois aparelhos devem estar no mesmo wifi, ou um compartilhando a rede com o outro. Não passa por nenhum servidor.|Um convida e envia o seu código. O outro entra, cola esse código e devolve o dele.|Ao colar o segundo código, começa o duelo.
 medio: Terra|Água|Ar|Espaço
-tipos: Duelo|Duelo|Colheita|Grupo|Calma|Duelo|Cuidar|Lanternas|Grupo|Guardião
+tipos: Duelo|Duelo|Colheita|Grupo|Calma|Rastro|Cuidar|Lanternas|Bando|Guardião
 mundos: Beira|Maré|Cata-vento|Silêncio|Raiz|Ocaso|Tempestade|Brasa|Geada|Revezamento
 armas: Pulso|Par|Leque|Onda|Pérola|Agulha|Lua|Semente
 armaTxt: Regular e confiável.|Dois fios de uma vez.|Três raios abertos.|Serpenteia ao avançar.|Lenta; aguenta quatro choques.|Muito rápida, a água quase não a freia.|Vai e volta à sua mão.|Abre-se em cinco.
@@ -41,3 +41,4 @@ cb: Consertei o blaster com uma colher e ficou melhor.|Plantei algo onde caiu o 
 cc: Não responda se estiver ocupado.|Da próxima vez eu escolho o lugar.|Cuide dessa luz.|Mande lembranças a quem lhe ensinou.|Devo a você uma revanche e uma sopa.|Que o vento sopre ao seu lado.|A gente se vê quando trocarem as faixas.|Descanse antes do próximo.|Se perder, escreva mesmo assim.|Obrigado por não ter pressa.
 can: Canção|Canções|Cada duelo deixa uma canção. Guarde, compartilhe como texto ou responda jogando.|As suas|Ainda não há nenhuma. Ao terminar um duelo, toque em «Ouvir a canção» e guarde.|As do caminho|Código da canção|Trazer canção|Guardar|Ouvir a canção|Nome|Voz|Sino|Flauta|Corda|No compasso|Áudio|Desenho|Responder|{0} sons|Canção respondida|{0} de {1} luzes|Alcance cada luz e a canção soará no lugar certo.
 to: Torneio|De uma a oito pessoas com um só aparelho. Vocês se revezam em duplas e a casa ocupa os lugares livres.|Pessoas|Lugares|Lanterna {0}|Próximo duelo|contra|Vence o torneio|Passa para a próxima rodada|Para dormir: o som e a luz se apagam sozinhos|Bom descanso. Toque para voltar.
+es: Voe sem parar. Faça as luzes que seguem você baterem umas nas outras.|Chegam em formação. Derrube todas e seu disparo cresce.|Os dois no mesmo céu. Se alguém dormir, sua onda acorda.|Os dois do mesmo lado contra os bandos.

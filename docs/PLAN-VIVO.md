@@ -1,5 +1,5 @@
 # Duo Blaster · plan vivo
-*Al día: 28 de diciembre de 2026. Una línea por pedido, con su estado. El plan cambia: se vuelve atrás cuando haga falta.*
+*Al día: 30 de diciembre de 2026. Una línea por pedido, con su estado. El plan cambia: se vuelve atrás cuando haga falta.*
 
 ## Las diez fases
 | # | Fase | Estado | Qué dejó |
@@ -43,6 +43,9 @@
 
 ## Seguir mejorando (29‑dic)
 Pedido: «sigue mejorando y desarrollando más el juego». Estado: **Completado** en la 1.2.0: canciones, torneo y Calma para dormir. **Pendiente:** código QR para la red local.
+
+## Más dinamismo (30‑dic)
+Pedido: aprender de *Missiles!* y *1945 Air Force* y añadir lo que sirva. Estado: **Completado** en la 1.3.0 con dos juegos nuevos, **Estela** y **Bandada**, en el camino, sin final y para dos en la misma pantalla. No se pudieron ver videos: se leyeron fichas y reseñas (`INVESTIGACION.md`). Falta que una persona los juegue en un celular.
 
 ## La luz (pedido del 29‑dic)
 Pedido: aplicar los recursos de renderizado sin perder la propuesta de arte. Estado: **Completado** en el código. **En proceso:** medir la fluidez en un celular real. En una tarjeta de Apple virtual, la 1.1.0 iba entre 51 y 60 cuadros por segundo; la peor era el mundo de aire en 1920 × 1080 con el nivel 3: 37. La 1.1.1 aligeró esas nubes (23 % menos de costo por software). **Falta un celular real.**

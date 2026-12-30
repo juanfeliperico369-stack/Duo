@@ -21,10 +21,11 @@ JavaScript plano que `tools/construir.mjs` une en un solo HTML, en el orden de `
 | Mensajes y marcador durante el juego | `juego/src/escenas.js` |
 | Canciones: grabar, código, audio, dibujo y contestar | `juego/src/cancion.js` |
 | Torneo | `juego/src/torneo.js` |
+| Estela y Bandada (reglas y, después de la marca «Dibujo», cómo se ven) | `juego/src/estela.js` |
 | La conexión | `juego/src/red.js` |
 
 ## Equilibrio
-`npm run prueba` juega los cien niveles con un piloto mediano y muestra las victorias por tipo. Duelo debe quedar entre 60 y 85 %. Si cambias un blaster, mira esa tabla antes y después.
+`npm run prueba` juega los cien niveles con un piloto mediano y muestra las victorias por tipo. Los pilotos de Estela y Bandada están en `tools/pilotos.mjs`. Duelo debe quedar entre 60 y 85 %. Si cambias un blaster, mira esa tabla antes y después.
 
 ## Red
 Quien invita manda y envía fotos del estado; la otra persona envía solo su dedo. Todo mensaje recibido se valida y se limita: puede venir manipulado.

@@ -24,30 +24,31 @@ class Escena{
       else if(k==='burbuja'||k==='cura'||k==='flor'){Son.nota(notaDe(M.mu,60),.3,{v:.12,eco:.5});Son.nota(notaDe(M.mu,88),.5,{v:.1,cu:.09,eco:.5});this.ch.aro(x,y,C.o,13)}
       else if(k==='lleno'){Son.nota(notaDe(M.mu,40),.7,{v:.08,eco:.7});if(e===(this.yo||0)&&!S.vistas.eco){S.vistas.eco=1;this.dice(T('ecoLleno'),4)}}else if(k==='manto')Son.nota(620,.3,{v:.12,baja:310});
       else if(k==='duerme'){[0,-4,-9].forEach((n,i)=>Son.nota(M.mu[1]*2**(1+n/12),1.1,{tipo:'sine',v:.13,cu:i*.2,eco:.5}));this.ch.aro(x,y,cg(e),30,1.1)}
+      else if(k==='choque'){[0,3].forEach(i=>Son.nota(notaDe(M.mu,x+i*9),.7,{v:.13,cu:i*.03,eco:.6}));this.ch.aro(x,y,C.o,17);this.ch.pon(x,y,C.o,10,26)}else if(k==='roce')Son.nota(notaDe(M.mu,90),.12,{tipo:'sine',v:.05});else if(k==='viene')Son.nota(M.mu[1]*2,.35,{tipo:'sine',v:.05,baja:M.mu[1]*1.5,eco:.5});else if(k==='llega')[0,1,2].forEach(i=>Son.nota(notaDe(M.mu,10+i*14),.5,{v:.07,cu:i*.09,eco:.6}));else if(k==='bandada'){[0,1,2,3].forEach(i=>Son.nota(notaDe(M.mu,20+i*20),.6,{v:.1,cu:i*.06,eco:.6}));this.ch.aro(x,y,C.o,24)}
       else if(k==='noche'){this.dice(T('noche'),4);Son.nota(M.mu[1],2,{tipo:'sine',v:.14,eco:.7})}
       else if(k==='muda'){this.dice(T('medio',L.medio));Son.ruido(1.2,{v:.12,f:900,baja:200});this.ch.aro(x,y,M.t,90,1.2)}}ev.length=0}
 }
 /* Lucha en pantalla. modo: camino, mesa (dos en el mismo equipo), red. */
 class EscenaLucha extends Escena{
-  constructor(L,M,o){super(M,{L,...o});if(L.tipo!=='canto')this.can=nuevaCan(max(0,MUNDOS.indexOf(M)));this.vel=this.mesa||this.enRed?1:0;this.par=S.par;if(L.tipo!=='duelo')this.dice(T('di_'+L.tipo),4)}
+  constructor(L,M,o){super(M,{L,...o});if(L.tipo!=='canto')this.can=nuevaCan(max(0,MUNDOS.indexOf(M)));this.vel=this.mesa||this.enRed||this.equipo?1:0;this.par=S.par;if(L.tipo!=='duelo')this.dice(T('di_'+L.tipo),4)}
   get medioM(){return this.L.medio===this.M.m?this.M:MUNDOS.find(q=>q.m===this.L.medio)}
-  dueno(p){return this.mesa?(p[1]>89?0:1):this.yo||0}
+  dueno(p){if(this.equipo){const[a,b]=[0,1].map(q=>this.nav(q)),oc=[...this.ded.values()].map(d=>d.q);const q=!b||hyp(a.x-p[0],a.y-p[1])<=hyp(b.x-p[0],b.y-p[1])?0:1;return oc.includes(q)?1-q:q}return this.mesa?(p[1]>89?0:1):this.yo||0}
   toca(e,f){if(e.pointerType==='mouse'&&f===0&&!this.ded.has(e.pointerId))return;const p=this.pos(e);if(f>0){const q=this.dueno(p),n=this.nav(q);if([...this.ded.values()].some(d=>d.q===q))return;this.ded.set(e.pointerId,{q,p,x:n.x,y:n.y,X:n.x,Y:n.y})}else{const d=this.ded.get(e.pointerId);if(!d)return;if(f<0){this.ded.delete(e.pointerId);return}
       /* Arrastre relativo: la nave nunca queda tapada por el dedo */
       d.X+=(p[0]-d.p[0])*1.3;d.Y+=(p[1]-d.p[1])*1.3;d.X=lim(d.X,2,98);d.Y=lim(d.Y,2,176);d.p=p}}
-  nav(q){return this.L.naves.find(n=>n.eq===q)}
+  nav(q){return this.equipo?this.L.naves.filter(n=>!n.vol)[q]:this.L.naves.find(n=>n.eq===q)}
   manda(q){let d=null;for(const x of this.ded.values())if(x.q===q)d=x;const n=this.nav(q);if(!n)return null;if(d)return{x:d.X,y:d.Y,f:true};const K=Control.tec,V=this.V;let x=0,y=0,f=false;
-    if(!this.mesa||q===0){const g=Control.leer();x=g.mx;y=g.my;f=Control.esta('fuego')||!!(Control._pb.si&&this.t>.4);if(this.mesa){x=(K[A.teclas.der]?1:0)-(K[A.teclas.izq]?1:0);y=(K[A.teclas.abajo]?1:0)-(K[A.teclas.arriba]?1:0);const a=mandoDe(0);if(a){x=x||a.x;y=y||a.y;f=f||a.f}}}
+    if(!(this.mesa||this.equipo)||q===0){const g=Control.leer();x=g.mx;y=g.my;f=Control.esta('fuego')||!!(Control._pb.si&&this.t>.4);if(this.mesa||this.equipo){x=(K[A.teclas.der]?1:0)-(K[A.teclas.izq]?1:0);y=(K[A.teclas.abajo]?1:0)-(K[A.teclas.arriba]?1:0);const a=mandoDe(0);if(a){x=x||a.x;y=y||a.y;f=f||a.f}}}
     else{x=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0);y=(K.ArrowDown?1:0)-(K.ArrowUp?1:0);f=!!(K.Enter||K.NumpadEnter||K.ShiftRight);const a=mandoDe(1);if(a){x=x||a.x;y=y||a.y;f=f||a.f}}
     if(!x&&!y&&!f&&!n._tk)return{x:n.tx,y:n.ty,f:false};n._tk=x||y||f;if(V&&V.ho)[x,y]=[y,-x];if(V&&V.inv){x=-x;y=-y}return{x:x?n.x+x*22:n.x,y:y?n.y+y*22:n.y,f}}
   paso(D){this.t+=D;const L=this.L;if(this.invitado){const m=this.manda(1);if(m&&(this._e=(this._e||0)+1)%2===0)this.red.manda({i:[Math.round(m.x*10)/10,Math.round(m.y*10)/10,m.f?1:0]})}
-    else{for(const q of this.mesa?[0,1]:[0]){const m=this.manda(q),n=this.nav(q);if(m&&n&&!n.duerme){n.tx=m.x;n.ty=m.y;n.fuego=m.f}}if(this.enRed&&this.red.i){const n=this.nav(1),i=this.red.i;n.tx=i[0];n.ty=i[1];n.fuego=!!i[2]}
+    else{for(const q of this.mesa||this.equipo?[0,1]:[0]){const m=this.manda(q),n=this.nav(q);if(m&&n&&!n.duerme){n.tx=m.x;n.ty=m.y;n.fuego=m.f}}if(this.enRed&&this.red.i){const n=this.nav(1),i=this.red.i;n.tx=i[0];n.ty=i[1];n.fuego=!!i[2]}
       if(!(this.enRed&&this.red.quieto))L.paso(D);if(this.enRed&&(this._e=(this._e||0)+1)%2===0)this.red.manda({s:L.foto()})}
     this.suena(L.ev);Musica.o&&(Musica.o.tension=L.balas.length>26?.28:0);if(L.fin!=null&&!this.acabo){this.acabo=true;if(this.can)UltimaCan=cierraCan(this.can);setTimeout(()=>{if(Reloj.escena===this)this.alFin(L.fin,L)},this.enRed?1500:1300)}}
   pinta(t){const[x,w,h2]=lienzo(this.c,1.75),L=this.L,M=this.medioM,V=this.V=Vista(w,h2,this.yo===1),dt=min(.05,max(0,t-(this._t||t)));this._t=t;Ambiente.asegura(L.medio);document.body.classList.toggle('claro',M.t<'#8');x.fillStyle=M.a;x.fillRect(0,0,w,h2);x.save();V.pon(x);pintaCielo(x,M,L.medio,t,L.viento);
     for(const p of L.mundo)pintaPieza(x,p,M,this.par,t);for(const b of L.balas)pintaBala(x,b,M,this.par,L.an);const mio=this.mesa?-1:this.yo||0;let pri=true;for(const n of L.naves){pintaNave(x,n,M,this.par,t,L.tipo==='campal'&&n.eq===mio&&pri);if(n.eq===mio)pri=false}this.ch.pinta(x,this.pausa?0:dt);
     if(L.medio==='aire'&&abs(L.viento)>3){x.strokeStyle=M.t;x.globalAlpha=.3;x.lineWidth=.5;for(let i=0;i<5;i++){const Y=20+i*34,X=((t*L.viento*1.3+i*37)%130+130)%130-15;x.beginPath();x.moveTo(X,Y);x.lineTo(X+L.viento*.5,Y);x.stroke()}x.globalAlpha=1}x.restore();Relieve.pasa(this,x,w,h2,M,L.medio,t);
-    let s='';if(L.tipo==='cosecha')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   / ${L.meta}`;else if(L.tipo==='faroles')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   ${max(0,Math.ceil(L.meta-L.t))} s`;else if(L.tipo==='canto')s=`${L.hechas} / ${L.total}`;if(this.txt.textContent!==s)this.txt.textContent=s;this.txt.style.color=M.t;this.aire.style.color=M.t}
+    let s='';if(L.tipo==='cosecha')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   / ${L.meta}`;else if(L.tipo==='faroles')s=`${mio===1?'◆':'●'} ${L.pts[mio<0?0:mio]}   ${mio===1?'●':'◆'} ${L.pts[mio<0?1:1-mio]}   ${max(0,Math.ceil(L.meta-L.t))} s`;else if(L.tipo==='bandada')s=L.crece?String(L.tumbadas):`${min(L.ola,L.olas)} / ${L.olas}`;else if(L.tipo==='canto')s=`${L.hechas} / ${L.total}`;if(this.txt.textContent!==s)this.txt.textContent=s;this.txt.style.color=M.t;this.aire.style.color=M.t}
 }
 /* Mando n.º i: los dos jugadores de la misma mesa pueden usar uno cada uno */
 function mandoDe(i){const l=mandos().filter(g=>g&&g.connected);if(l.length===1&&i===1)return null;const g=l[i];if(!g)return null;const q=v=>abs(v)>.2?v:0;return{x:q(g.axes[0]),y:q(g.axes[1]),f:g.buttons[0].pressed||g.buttons[7]&&g.buttons[7].pressed}}

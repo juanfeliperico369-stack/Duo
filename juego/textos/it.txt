@@ -5,7 +5,7 @@ ta: Blaster|Dono|Nave|Colori|Si ottiene superando il livello {0}.
 re: Invita|Entra|Il tuo codice|Il codice dell'altro|Connetti|In attesa dell'altro dispositivo…|Chi ha invitato decide la rivincita.|Condividi|L'altro dispositivo si è disconnesso.|Questo browser non permette la connessione diretta.
 redPasos: I due dispositivi devono essere sullo stesso wifi, o uno deve condividere la rete con l'altro. Non passa da nessun server.|Uno invita e manda il suo codice. L'altro entra, incolla quel codice e restituisce il suo.|Incollato il secondo codice, comincia il duello.
 medio: Terra|Acqua|Aria|Spazio
-tipos: Duello|Duello|Raccolto|Gruppo|Calma|Duello|Cura|Lanterne|Gruppo|Guardiano
+tipos: Duello|Duello|Raccolto|Gruppo|Calma|Scia|Cura|Lanterne|Stormo|Guardiano
 mundos: Riva|Marea|Banderuola|Silenzio|Radice|Tramonto|Tempesta|Brace|Brina|Cambio
 armas: Impulso|Coppia|Ventaglio|Onda|Perla|Ago|Luna|Seme
 armaTxt: Regolare e affidabile.|Due fili insieme.|Tre raggi aperti.|Serpeggia mentre avanza.|Lenta; regge quattro urti.|Velocissimo, l'acqua lo frena appena.|Va e torna nella tua mano.|Si apre in cinque.
@@ -41,3 +41,4 @@ cb: Ho riparato il blaster con un cucchiaio ed è venuto meglio.|Ho piantato qua
 cc: Non rispondere se hai da fare.|La prossima volta scelgo io il luogo.|Abbi cura di quella luce.|Saluta chi ti ha insegnato.|Ti devo una rivincita e una zuppa.|Che il vento ti stia accanto.|Ci vediamo quando si scambiano le corsie.|Riposa prima del prossimo.|Se perdi, scrivimi lo stesso.|Grazie di non avere fretta.
 can: Canzone|Canzoni|Ogni duello lascia una canzone. Conservala, condividila come testo o rispondi giocando.|Le tue|Ancora nessuna. Dopo un duello, tocca «Ascolta la canzone» e conservala.|Quelle del cammino|Codice della canzone|Porta una canzone|Conserva|Ascolta la canzone|Nome|Voce|Campana|Flauto|Corda|A tempo|Audio|Disegno|Rispondi|{0} suoni|Hai risposto alla canzone|{0} luci su {1}|Raggiungi ogni luce e la canzone suonerà al suo posto.
 to: Torneo|Da una a otto persone con un solo dispositivo. Ci si alterna a coppie e la casa occupa i posti liberi.|Persone|Posti|Lanterna {0}|Prossimo duello|contro|Vince il torneo|Passa al turno successivo|Per dormire: suono e luce si spengono da soli|Buon riposo. Tocca per tornare.
+es: Vola senza fermarti. Fai scontrare tra loro le luci che ti seguono.|Arrivano in formazione. Addormentale tutte e il tuo colpo cresce.|In due nello stesso cielo. Se qualcuno si addormenta, la tua onda lo sveglia.|In due dalla stessa parte contro gli stormi.

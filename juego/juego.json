@@ -4,7 +4,7 @@
   "descripcion": "Duelos de luz en la tierra, el agua, el aire y el espacio. Solo, a dos en la misma mesa o en red local. Gratis y sin internet.",
   "color": "#171427",
   "fuentes": [["Jura","jura"]],
-  "guiones": ["comun/nucleo","comun/audio","comun/control","comun/ajustes","comun/luz","src/datos","src/lucha","src/cielo","src/relieve","src/escenas","src/cancion","src/torneo","src/red","src/pantallas"],
+  "guiones": ["comun/nucleo","comun/audio","comun/control","comun/ajustes","comun/luz","src/datos","src/lucha","src/cielo","src/relieve","src/escenas","src/cancion","src/estela","src/torneo","src/red","src/pantallas"],
   "hermano": {"nombre": "Planets At War", "url": "https://juanfeliperico369-stack.github.io/Planet/"},
   "sitio": "https://juanfeliperico369-stack.github.io/Duo/",
   "dona": ""

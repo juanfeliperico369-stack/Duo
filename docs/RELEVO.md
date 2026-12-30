@@ -1,5 +1,5 @@
 # Duo Blaster · relevo
-*Al día: 29 de diciembre de 2026 · versión 1.2.1*
+*Al día: 30 de diciembre de 2026 · versión 1.3.0*
 
 > **Empieza por `docs/ENTREGA-IA-CENTRAL.md`:** la IA de apoyo cerró el 29 de diciembre. Ahí está lo hecho, lo comprobado y lo que falta.
 
@@ -54,6 +54,7 @@ Copia esto:
 | `juego/comun/luz.js` | Motor de luz. Igual en los dos juegos |
 | `juego/src/relieve.js` | Ilumina el dibujo del campo como papel recortado |
 | `juego/src/escenas.js` | Duelo, cuidar y calma |
+| `juego/src/estela.js` | Estela y Bandada: reglas arriba, dibujo abajo de la marca «Dibujo» |
 | `juego/src/red.js` | Red local sin servidor |
 | `juego/src/pantallas.js` | Menús, camino, mesa, taller y cartas |
 | `juego/textos/` | `claves.txt` y un archivo por lengua, alineados por posición |
