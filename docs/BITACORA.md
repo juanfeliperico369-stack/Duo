@@ -1,4 +1,5 @@
 # Duo Blaster · bitácora
+- **30‑dic‑2026 · 1.3.0. Estela y Bandada.** Dos juegos de movimiento. En Estela vuelas sin parar y haces que las luces que te siguen se choquen entre ellas. En Bandada llegan en formación, y tumbar una completa hace crecer tu disparo. Están en los niveles terminados en 6 y en 9, sin final en «Más juegos» y de a dos en «Dos jugadores». Esos niveles antes eran un duelo y una campal: quien ya los pasó no pierde nada. Las marcas nuevas se guardan aparte.
 - **30‑dic‑2026 · control común.** `comun/control.js` admite mandos por persona, por Planets At War 7.0.0. Aquí no cambia nada al jugar. Auditoría de lo pedido: todo lo que no depende de cuentas del autor ni de aparatos reales está hecho (`PLAN-VIVO.md`); lo que pediría servidores se resuelve con red local por código, torneo en el mismo equipo y retos.
 - **29‑dic‑2026 · 1.2.1.** Atrás o Escape en la pausa ahora siguen la partida; antes salían de ella. Prueba y humo en orden.
 - **29‑dic‑2026 · entrega.** La IA de apoyo para y entrega a la IA central: `ENTREGA-IA-CENTRAL.md`. Sin cambios en el juego.

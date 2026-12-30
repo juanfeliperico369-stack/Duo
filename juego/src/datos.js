@@ -33,21 +33,22 @@ const ESC={penta:[0,2,4,7,9],dorica:[0,2,3,5,7,9,10],lidia:[0,2,4,6,7,9,11],meno
 const dif=n=>lim(.08+n*.0064,.08,.86);
 const SIL=['a','li','mo','ren','ta','su','ka','ne','o','vi','ra','mi','so','el','na','du','ri','ze','ma','ko'];
 const nombreDe=s=>{const r=Azar(s),t=r.d(SIL)+r.d(SIL)+(r()<.45?r.d(SIL):'');return t[0].toUpperCase()+t.slice(1)};
-const TIPOS=['duelo','duelo','cosecha','campal','calma','duelo','cuidar','faroles','campal','guardian'];
+const TIPOS=['duelo','duelo','cosecha','campal','calma','estela','cuidar','faroles','bandada','guardian'];
 /* El camino: cien niveles y, después, los que quieras. El mismo número da siempre el mismo nivel. */
 function nivel(n){const i=(n-1)%10,e=n<=100?piso((n-1)/10):Azar(n*31).e(0,9),sem=semilla('duo·'+n),r=Azar(sem),h=dif(min(n,130)),M=MUNDOS[e],t=TIPOS[i],arma=()=>r.e(0,min(7,1+piso(n/9)));
   const riv=q=>({hab:lim(h+r.n(-.07,.05)+q,.05,.96),arma:arma(),don:r()<h*.7?r.e(1,6):0,cuerpo:r.e(0,11),luz:3+piso(min(n,120)/40),nom:nombreDe(sem+piso(q*100)+r.e(0,1e6))});
   const o={n,e,i,t,sem,medio:M.m,muda:M.muda&&t!=='calma'&&t!=='cuidar',riv:[],ali:[]};
   if(t==='campal'){const k=min(4,2+piso(n/35));for(let q=0;q<k;q++)o.riv.push(riv(-.08));for(let q=1;q<k;q++)o.ali.push({...riv(-.02),luz:4})}
   else if(t==='guardian')o.riv.push({jefe:1,luz:9+piso(min(n,150)*.09),pet:2+piso(e/2),pat:e%5,hab:h,arma:0,don:0,cuerpo:0,nom:nombreDe(sem)});
-  else if(t!=='calma'&&t!=='cuidar')o.riv.push(riv(0));
-  o.meta={cosecha:10,faroles:60,cuidar:40+min(n,100)*.3,calma:3+piso(e/3)}[t]||0;return o}
+  else if(!/calma|cuidar|estela|bandada/.test(t))o.riv.push(riv(0));
+  if(t==='bandada')o.olas=3+piso(min(n,120)/40);o.dif=h;
+  o.meta={cosecha:10,faroles:60,estela:10+piso(min(n,120)/8),cuidar:40+min(n,100)*.3,calma:3+piso(e/3)}[t]||0;return o}
 /* Cartas de los rivales: tres frases que siempre encajan, distintas para cada nivel. */
 const cartaDe=n=>{const L=nivel(n),r=Azar(L.sem^77);return{de:L.riv[0]?L.riv[0].nom:nombreDe(L.sem),t:[T('ca',r.e(0,9)),T('cb',r.e(0,9)),T('cc',r.e(0,9))],e:L.e}};
 
 /* ---------- Partida guardada ---------- */
 let S=null;
-const nueva=()=>({v:1,nivel:1,luces:0,arma:0,don:0,cuerpo:0,par:0,arma2:1,tiene:{c:[0],p:[0]},todo:false,vistas:{},guia:0,record:0,diario:'',racha:0,caidas:0,cartas:[],calma:0,selloPaw:0,hechos:{duelo:0,red:0},canciones:[],cantos:{}});
+const nueva=()=>({v:1,nivel:1,luces:0,arma:0,don:0,cuerpo:0,par:0,arma2:1,tiene:{c:[0],p:[0]},todo:false,vistas:{},guia:0,record:0,recEst:0,recBan:0,diario:'',racha:0,caidas:0,cartas:[],calma:0,selloPaw:0,hechos:{duelo:0,red:0},canciones:[],cantos:{}});
 function cargar(){const x=Bodega.lee(LLAVE);if(x&&x.v===1)S=Object.assign(nueva(),x);return!!S}
 const guardar=()=>S&&Bodega.guarda(LLAVE,S);
 function importar(t){const x=descifra(t);if(!x||x.v!==1||!Number.isInteger(x.nivel)||x.nivel<1||!x.tiene||!Array.isArray(x.tiene.c)||!Array.isArray(x.tiene.p))throw Error('no vale');

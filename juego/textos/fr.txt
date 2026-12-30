@@ -5,7 +5,7 @@ ta: Blaster|Don|Vaisseau|Couleurs|S'obtient en réussissant le niveau {0}.
 re: Inviter|Rejoindre|Votre code|Le code de l'autre|Connecter|En attente de l'autre appareil…|La personne qui a invité décide de la revanche.|Partager|L'autre appareil s'est déconnecté.|Ce navigateur ne permet pas la connexion directe.
 redPasos: Les deux appareils doivent être sur le même wifi, ou l'un partage sa connexion avec l'autre. Rien ne passe par un serveur.|L'un invite et envoie son code. L'autre rejoint, colle ce code et renvoie le sien.|Dès que le second code est collé, le duel commence.
 medio: Terre|Eau|Air|Espace
-tipos: Duel|Duel|Récolte|Groupe|Calme|Duel|Veiller|Lanternes|Groupe|Gardien
+tipos: Duel|Duel|Récolte|Groupe|Calme|Sillage|Veiller|Lanternes|Nuée|Gardien
 mundos: Rivage|Marée|Girouette|Silence|Racine|Couchant|Orage|Braise|Givre|Relais
 armas: Impulsion|Paire|Éventail|Onde|Perle|Aiguille|Lune|Graine
 armaTxt: Régulière et fiable.|Deux fils à la fois.|Trois rayons ouverts.|Serpente en avançant.|Lente ; résiste à quatre chocs.|Très rapide, l'eau la freine à peine.|Part et revient dans votre main.|S'ouvre en cinq.
@@ -41,3 +41,4 @@ cb: J'ai réparé mon blaster avec une cuillère et il marche mieux.|J'ai plant�
 cc: Ne répondez pas si vous êtes occupé.|La prochaine fois, c'est moi qui choisis le lieu.|Prenez soin de cette lumière.|Saluez la personne qui vous a appris.|Je vous dois une revanche et une soupe.|Que le vent soit de votre côté.|À la prochaine, quand les voies s'échangeront.|Reposez-vous avant le prochain.|Si vous perdez, écrivez-moi quand même.|Merci de ne pas être pressé.
 can: Chanson|Chansons|Chaque duel laisse une chanson. Gardez-la, partagez-la en texte ou répondez-lui en jouant.|Les vôtres|Aucune pour l'instant. Après un duel, touchez « Écouter la chanson » et gardez-la.|Celles du chemin|Code de la chanson|Ajouter une chanson|Garder|Écouter la chanson|Nom|Voix|Cloche|Flûte|Corde|En mesure|Audio|Dessin|Répondre|{0} sons|Réponse donnée|{0} lumières sur {1}|Attrapez chaque lumière et la chanson sonnera à sa place.
 to: Tournoi|D'une à huit personnes sur un seul appareil. Vous jouez à tour de rôle, deux par deux, et la maison prend les places libres.|Personnes|Places|Lanterne {0}|Prochain duel|contre|Gagne le tournoi|Passe au tour suivant|Pour dormir : le son et la lumière s'éteignent tout seuls|Bon repos. Touchez pour revenir.
+es: Volez sans vous arrêter. Faites s'entrechoquer les lumières qui vous suivent.|Elles arrivent en formation. Endormez-les toutes et votre tir grandit.|À deux dans le même ciel. Si quelqu'un s'endort, votre onde le réveille.|À deux du même côté contre les nuées.

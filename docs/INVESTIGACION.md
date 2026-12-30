@@ -15,6 +15,11 @@
 | Shoal of Fish | Un cardumen que te sigue | Es un respiro entre duelos |
 | [Blast Buddies](https://poki.com/en/g/blast-buddies) | Nombre cercano | Diferenciar logo y ficha |
 
+| [Missiles!](https://gamebrain.co/game/missiles) ([MobileSyrup](https://mobilesyrup.com/2018/03/11/missiles-reminder-simple-games-can-still-fun-game-week/)) | No puedes parar; lo que te sigue tiene radio de giro | Estela: tres maneras de seguir, los medios ayudan (nubes que te esconden, pozos que se las tragan) y se juega de a dos |
+| [1945 Air Force](https://apps.apple.com/app/1460632826) | Disparo solo y oleadas en formación | Bandada: cinco figuras, ocho blasters propios y nadie muere. Sin energía, cofres ni mejoras pagadas |
+
+Las dos últimas las pidió el autor el 30‑dic. **No se pudieron ver videos** y Google Play devolvió páginas vacías: se leyeron fichas y reseñas.
+
 No se usó código, arte, sonido ni niveles de ninguno.
 
 ## La red sin servidor

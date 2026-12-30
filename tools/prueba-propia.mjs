@@ -1,11 +1,11 @@
 // Reglas propias de Duo Blaster, sin pantalla: el camino completo jugado por un piloto de la casa.
-import{readFileSync as lee}from'node:fs';import vm from'node:vm';
+import{readFileSync as lee}from'node:fs';import vm from'node:vm';import{PILOTOS}from'./pilotos.mjs';
 export async function propias(ok,R){const f=n=>lee(R+`juego/${n}.js`,'utf8'),mem={},g=t=>{const o={};for(const l of t.split('\n')){const i=l.indexOf(':');if(i>0)o[l.slice(0,i).trim()]=l.slice(i+1).split('|')}return o};
   const ctx=vm.createContext({console,JUEGO:{id:'x',canal:'web'},TEXTOS:{claves:lee(R+'juego/textos/claves.txt','utf8'),es:lee(R+'juego/textos/es.txt','utf8')},document:{querySelector(){},addEventListener(){},documentElement:{style:{setProperty(){}},classList:{toggle(){}}}},navigator:{language:'es'},matchMedia:()=>({matches:false}),localStorage:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v},window:{},Intl,btoa,atob,TextEncoder,TextDecoder,h(){},Date,performance});
-  vm.runInContext(f('comun/nucleo').replace('PALETAS[A.paleta]','PALETAS[0]')+f('src/datos')+f('src/lucha')+f('src/cancion')+f('src/torneo')+`
+  vm.runInContext(f('comun/nucleo').replace('PALETAS[A.paleta]','PALETAS[0]')+f('src/datos')+f('src/lucha')+f('src/estela').split('/* ---- Dibujo ---- */')[0]+PILOTOS+f('src/cancion')+f('src/torneo')+`
   globalThis.prueba=()=>{const r={t:{},gana:0,j:0,lento:[],max:0,notas:0};S=nueva();
     for(let n=1;n<=100;n++){const N=nivel(n);if(N.t==='calma')continue;let L;if(N.t==='cuidar'){L=new Cuida({sem:N.sem,meta:N.meta,sol:true});L.ini=n/75;const o=L.naves[0];const c=L.companero.bind(L);L.companero=(a,D)=>{c(a,D);const v=L.naves;let m=null,q=1e9;for(const k of L.com){const s=k.d+abs(difAng(o.a,k.a))*9;if(s<q){q=s;m=k}}if(m){o.ta=o.a+difAng(o.a,m.a);o.fuego=o.aire>.1&&abs(difAng(o.a,m.a))<.3}else o.fuego=false}}
-      else L=new Lucha({medio:N.medio,sem:N.sem,tipo:N.t,meta:N.meta,muda:N.muda,eq:[[{arma:min(7,n/12|0),don:n>6?1:0,luz:5,hab:.6},...N.ali],N.riv]});
+      else if(L=armaNivel(N,0,{arma:min(7,n/12|0),don:n>6?1:0,luz:5,hab:.6}));else L=new Lucha({medio:N.medio,sem:N.sem,tipo:N.t,meta:N.meta,muda:N.muda,eq:[[{arma:min(7,n/12|0),don:n>6?1:0,luz:5,hab:.6},...N.ali],N.riv]});
       let i=0;for(;i<60*150&&L.fin==null;i++){L.paso(1/60);r.max=max(r.max,L.balas.length);for(const e of L.ev)if(e[0]==='nota')r.notas++;L.ev.length=0;for(const q of L.naves)if(!Number.isFinite(q.x+q.y))throw Error('posición rota en '+n)}
       const k=r.t[N.t]=r.t[N.t]||{j:0,g:0,s:0};k.j++;k.s+=i/60;if(L.fin===0)k.g++;if(L.fin==null)r.lento.push(n+N.t)}
     for(let n=1;n<=100;n++)premio(n);r.nivel=S.nivel;r.luces=S.luces;r.c=S.tiene.c.length;r.p=S.tiene.p.length;r.a=ARMAS.every((_,i)=>abiertaArma(i))&&DONES.every((_,i)=>abiertoDon(i));const t=cifra(S);importar(t);r.imp=S.nivel===101;S.cartas.length;try{importar(cifra({v:1}));r.rech=false}catch(e){r.rech=true}

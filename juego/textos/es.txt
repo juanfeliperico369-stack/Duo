@@ -5,7 +5,7 @@ ta: Blaster|Don|Nave|Colores|Se gana al pasar el nivel {0}.
 re: Invitar|Entrar|Tu código|El código del otro|Conectar|Esperando al otro equipo…|Quien invitó decide la revancha.|Compartir|El otro equipo se desconectó.|Este navegador no permite la conexión directa.
 redPasos: Los dos equipos deben estar en el mismo wifi, o uno compartiendo su red con el otro. No pasa por ningún servidor.|Uno invita y envía su código. El otro entra, pega ese código y devuelve el suyo.|Al pegar el segundo código, empieza el duelo.
 medio: Tierra|Agua|Aire|Espacio
-tipos: Duelo|Duelo|Cosecha|Campal|Calma|Duelo|Cuidar|Faroles|Campal|Guardián
+tipos: Duelo|Duelo|Cosecha|Campal|Calma|Estela|Cuidar|Faroles|Bandada|Guardián
 mundos: Orilla|Marea|Veleta|Silencio|Raíz|Ocaso|Tormenta|Brasa|Escarcha|Relevo
 armas: Pulso|Par|Abanico|Onda|Perla|Aguja|Luna|Semilla
 armaTxt: Parejo y confiable.|Dos hilos a la vez.|Tres rayos abiertos.|Serpentea al avanzar.|Lenta; aguanta cuatro choques.|Muy rápida, casi no la frena el agua.|Va y vuelve a tu mano.|Se abre en cinco.
@@ -41,3 +41,4 @@ cb: Arreglé el blaster con una cuchara y quedó mejor.|Sembré algo donde cayó
 cc: No contestes si estás ocupado.|La próxima vez elijo yo el lugar.|Cuida esa luz.|Saluda a quien te enseñó.|Te debo una revancha y una sopa.|Que el viento te dé de lado.|Nos vemos cuando cambien los carriles.|Descansa antes del próximo.|Si pierdes, escríbeme igual.|Gracias por no ir con prisa.
 can: Canción|Canciones|Cada duelo deja una canción. Guárdala, compártela como texto o contéstala jugando.|Las tuyas|Todavía no hay. Al terminar un duelo, toca «Oír la canción» y guárdala.|Las del camino|Código de la canción|Traer canción|Guardar|Oír la canción|Nombre|Voz|Campana|Flauta|Cuerda|A compás|Audio|Dibujo|Contestar|{0} sonidos|Canción contestada|{0} de {1} luces|Alcanza cada luz y la canción sonará en su sitio.
 to: Torneo|De una a ocho personas con un solo equipo. Se turnan por parejas y los puestos libres los toma la casa.|Personas|Puestos|Farol {0}|Siguiente duelo|contra|Gana el torneo|Pasa a la siguiente ronda|Para dormir: el sonido y la luz se apagan solos|Que descanses. Toca para volver.
+es: Vuela sin parar. Haz que las luces que te siguen se choquen entre ellas.|Llegan en formación. Túmbalas a todas y tu disparo crece.|Los dos en el mismo cielo. Si alguien se duerme, tu onda le despierta.|Los dos del mismo lado contra las bandadas.

@@ -5,7 +5,7 @@ ta: Blaster|Gift|Ship|Colours|Earned by clearing level {0}.
 re: Invite|Join|Your code|The other player's code|Connect|Waiting for the other device…|Whoever sent the invitation decides on the rematch.|Share|The other device disconnected.|This browser does not allow direct connections.
 redPasos: Both devices must be on the same wifi, or one sharing its connection with the other. Nothing goes through a server.|One player invites and sends the code. The other joins, pastes that code and sends theirs back.|Once the second code is pasted, the duel begins.
 medio: Land|Water|Air|Space
-tipos: Duel|Duel|Harvest|Team|Calm|Duel|Care|Lanterns|Team|Guardian
+tipos: Duel|Duel|Harvest|Team|Calm|Trail|Care|Lanterns|Flock|Guardian
 mundos: Shore|Tide|Weathervane|Silence|Root|Sundown|Storm|Ember|Frost|Handover
 armas: Pulse|Pair|Fan|Wave|Pearl|Needle|Moon|Seed
 armaTxt: Even and reliable.|Two threads at once.|Three open rays.|Winds as it goes.|Slow; withstands four clashes.|Very fast, water barely slows it.|Goes out and returns to your hand.|Opens into five.
@@ -41,3 +41,4 @@ cb: I fixed my blaster with a spoon and it works better now.|I planted something
 cc: Don't answer if you're busy.|Next time I choose the place.|Look after that light.|Say hello to whoever taught you.|I owe you a rematch and a soup.|May the wind be at your side.|See you when the lanes change.|Rest before the next one.|If you lose, write to me anyway.|Thank you for not being in a hurry.
 can: Song|Songs|Every duel leaves a song. Keep it, share it as text or answer it by playing.|Yours|None yet. After a duel, tap “Hear the song” and keep it.|From the path|Song code|Bring in a song|Keep|Hear the song|Name|Voice|Bell|Flute|String|On the beat|Audio|Picture|Answer|{0} sounds|Song answered|{0} of {1} lights|Catch each light and the song will sound in its place.
 to: Tournament|One to eight people on a single device. You take turns in pairs, and the house fills the empty places.|People|Places|Lantern {0}|Next duel|versus|Wins the tournament|Goes on to the next round|For sleeping: sound and light fade out on their own|Rest well. Tap to return.
+es: Fly without stopping. Make the lights that follow you crash into each other.|They come in formation. Put them all to sleep and your shot grows.|Both in the same sky. If one falls asleep, the other's wave wakes them.|Both on the same side against the flocks.

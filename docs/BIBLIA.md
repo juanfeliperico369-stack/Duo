@@ -33,6 +33,8 @@ Orilla, Marea, Veleta, Silencio, Raíz, Ocaso, Tormenta, Brasa, Escarcha y Relev
 | Cosecha | Recoges diez luces primero |
 | Campal | Tu grupo apaga al otro |
 | Calma | El cardumen entra al círculo. No se puede perder |
+| Estela | Recoges las luces pedidas sin dejar de volar. Lo que te sigue gira peor que tú: haz que se choquen |
+| Bandada | Pasas todas las oleadas. Tumbar una completa hace crecer tu disparo; un golpe lo encoge |
 | Cuidar | El mundo del centro aguanta |
 | Faroles | Enciendes más que el rival |
 | Guardián | Encuentras el hueco entre los pétalos |
@@ -42,7 +44,7 @@ Orilla, Marea, Veleta, Silencio, Raíz, Ocaso, Tormenta, Brasa, Escarcha y Relev
 Después del cien siguen niveles nuevos, siempre con la misma semilla para el mismo número.
 
 ## Los modos
-Camino, En la misma mesa, Juntos, Red local, Batalla campal, Reto de hoy y Calma.
+Camino, En la misma mesa, Juntos, Red local, Batalla campal, Estela, Bandada, Reto de hoy y Calma. Estela y Bandada también se juegan de a dos, en el mismo equipo y del mismo lado.
 
 ## Lo que se gana
 | Cosa | Cuántas |
