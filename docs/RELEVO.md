@@ -1,5 +1,5 @@
 # Duo Blaster · relevo
-*Al día: 30 de diciembre de 2026 · versión 1.3.0*
+*Al día: 30 de diciembre de 2026 · versión 1.4.0*
 
 > **Empieza por `docs/ENTREGA-IA-CENTRAL.md`:** la IA de apoyo cerró el 29 de diciembre. Ahí está lo hecho, lo comprobado y lo que falta.
 
@@ -63,6 +63,7 @@ Copia esto:
 | `android/` | La app |
 
 ## 5. Cuidados
+- `juego/comun/qr.js` hace el código QR sin librerías. En la app de Android no se pide permiso de cámara: se lee con la cámara del teléfono y se pega el texto. El botón «Leer con la cámara» solo sale en navegadores con `BarcodeDetector`.
 - El flujo «Equipos» de GitHub (`equipos.yml`) abre el programa en Windows, Mac y Linux y mide la luz. Corre solo cuando cambia `pc/`, sus herramientas o `luz.js`, y no deja archivos para descargar.
 - `dist/pago`, `dist/tienda`, `dist/pc` y el compendio no van en la página: `pruebas.yml` los quita antes de publicar.
 - El dibujo clásico no se borra: es el respaldo cuando no hay WebGL2, cuando la tarjeta falla o cuando la persona elige calidad baja. Lo que informa se dibuja en los dos.

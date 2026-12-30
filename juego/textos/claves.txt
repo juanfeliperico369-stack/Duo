@@ -6,3 +6,4 @@ re: invitar|entrar|tuCodigo|suCodigo|conectar|esperando|esperaRev|compartir|seFu
 can: cancion|canciones|cancionesTxt|misCan|sinCanciones|delCamino|codigoCan|pegaCan|guardarCan|oirCan|nombreCan|voz|voz_0|voz_1|voz_2|compas|audio|dibujo|contestar|notas|canFin|canDe|di_canto
 to: torneo|torneoTxt|personas|puestos|jugador|siguienteDuelo|contra|campeon|pasaRonda|dormir|dormirFin
 es: di_estela|di_bandada|estelaDos|bandadaDos
+qr: qrTxt|qrLee|qrNo

@@ -42,7 +42,7 @@
 | Expansiones grandes | No completado: hay propuestas |
 
 ## Seguir mejorando (29‑dic)
-Pedido: «sigue mejorando y desarrollando más el juego». Estado: **Completado** en la 1.2.0: canciones, torneo y Calma para dormir. **Pendiente:** código QR para la red local.
+Pedido: «sigue mejorando y desarrollando más el juego». Estado: **Completado** en la 1.2.0: canciones, torneo y Calma para dormir. El código QR para la red local quedó en la 1.4.0.
 
 ## Más dinamismo (30‑dic)
 Pedido: aprender de *Missiles!* y *1945 Air Force* y añadir lo que sirva. Estado: **Completado** en la 1.3.0 con dos juegos nuevos, **Estela** y **Bandada**, en el camino, sin final y para dos en la misma pantalla. No se pudieron ver videos: se leyeron fichas y reseñas (`INVESTIGACION.md`). Falta que una persona los juegue en un celular.
