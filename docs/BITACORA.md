@@ -1,4 +1,5 @@
 # Duo Blaster · bitácora
+- **30‑dic‑2026 · control común.** `comun/control.js` admite mandos por persona, por Planets At War 7.0.0. Aquí no cambia nada al jugar. Auditoría de lo pedido: todo lo que no depende de cuentas del autor ni de aparatos reales está hecho (`PLAN-VIVO.md`); lo que pediría servidores se resuelve con red local por código, torneo en el mismo equipo y retos.
 - **29‑dic‑2026 · 1.2.1.** Atrás o Escape en la pausa ahora siguen la partida; antes salían de ella. Prueba y humo en orden.
 - **29‑dic‑2026 · entrega.** La IA de apoyo para y entrega a la IA central: `ENTREGA-IA-CENTRAL.md`. Sin cambios en el juego.
 - **29‑dic‑2026 · 1.2.0.** Cada duelo deja una canción: se oye, se dibuja, se guarda, se comparte como texto, se baja como audio o imagen y se contesta jugando. Diez canciones del camino, una por mundo. Torneo de una a ocho personas en un solo equipo. Calma para dormir: el sonido y la luz se apagan solos. Prueba, humo y luz en orden.
